@@ -1,31 +1,85 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-chakra="konoha">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nguyễn Thái Hòa — Konoha Profile</title>
-  <meta name="description" content="Trang thông tin cá nhân và mạng xã hội của Nguyễn Thái Hòa." />
+  <meta name="description" content="Trang thông tin cá nhân và mạng xã hội phong cách Naruto của Nguyễn Thái Hòa." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Cpath d='M52 52c0-5 4-9 9-9 7 0 12 6 12 13 0 10-9 18-19 18-14 0-24-11-24-25 0-16 13-29 30-29 8 0 15 3 20 7M30 70L18 82' fill='none' stroke='%23160c04' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
+    /* ============================================================
+       Chakra Theme Tokens (Konoha / Sharingan / Rasengan)
+       ============================================================ */
+    :root,
+    [data-chakra="konoha"] {
       --bg-obsidian: #070504;
-      --gold-100: #fff4d1;
-      --gold-300: #f7d377;
-      --gold-500: #f59e0b;
-      --orange-500: #f97316;
-      --orange-600: #ea580c;
-      --crimson-500: #dc2626;
+      --accent-100: #fff4d1;
+      --accent-300: #f7d377;
+      --accent-500: #f59e0b;
+      --accent-600: #ea580c;
+      --accent-deep: #b45309;
+      --accent-rgb: 245, 158, 11;
+      --accent-bright-rgb: 249, 115, 22;
+      --accent-light-rgb: 254, 240, 138;
+      --accent-contrast: #180d04;
       --glass-surface: rgba(14, 10, 8, 0.58);
-      --glass-surface-strong: rgba(18, 12, 9, 0.74);
-      --glass-border: rgba(247, 211, 119, 0.20);
-      --glass-border-hover: rgba(251, 191, 36, 0.72);
+      --glass-hover: rgba(24, 16, 11, 0.76);
+      --glass-border: rgba(247, 211, 119, 0.22);
+      --glass-border-hover: rgba(251, 191, 36, 0.76);
+      --title-gradient: linear-gradient(110deg, #c98216 0%, #f7d377 28%, #fff9e6 46%, #f3c356 64%, #c98216 100%);
+      --halo-gradient: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #dc2626 100%);
+      --pill-gradient: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #ea580c 100%);
       --text-primary: #fffdf7;
-      --text-secondary: rgba(255, 245, 224, 0.80);
-      --text-muted: rgba(247, 211, 119, 0.72);
+      --text-secondary: rgba(255, 245, 224, 0.82);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [data-chakra="sharingan"] {
+      --bg-obsidian: #090406;
+      --accent-100: #ffe4e6;
+      --accent-300: #fda4af;
+      --accent-500: #ef4444;
+      --accent-600: #b91c1c;
+      --accent-deep: #7f1d1d;
+      --accent-rgb: 239, 68, 68;
+      --accent-bright-rgb: 220, 38, 38;
+      --accent-light-rgb: 254, 202, 202;
+      --accent-contrast: #1a0507;
+      --glass-surface: rgba(18, 7, 10, 0.62);
+      --glass-hover: rgba(34, 10, 15, 0.78);
+      --glass-border: rgba(251, 113, 133, 0.24);
+      --glass-border-hover: rgba(248, 113, 113, 0.82);
+      --title-gradient: linear-gradient(110deg, #b91c1c 0%, #f87171 28%, #fff1f2 46%, #ef4444 64%, #991b1b 100%);
+      --halo-gradient: linear-gradient(135deg, #fecdd3 0%, #ef4444 48%, #7f1d1d 100%);
+      --pill-gradient: linear-gradient(135deg, #fb7185 0%, #ef4444 55%, #b91c1c 100%);
+      --text-primary: #fff5f6;
+      --text-secondary: rgba(255, 228, 230, 0.82);
+    }
+
+    [data-chakra="rasengan"] {
+      --bg-obsidian: #04080e;
+      --accent-100: #e0f2fe;
+      --accent-300: #7dd3fc;
+      --accent-500: #0ea5e9;
+      --accent-600: #0284c7;
+      --accent-deep: #0369a1;
+      --accent-rgb: 14, 165, 233;
+      --accent-bright-rgb: 56, 189, 248;
+      --accent-light-rgb: 186, 230, 253;
+      --accent-contrast: #031524;
+      --glass-surface: rgba(7, 14, 24, 0.62);
+      --glass-hover: rgba(11, 24, 42, 0.78);
+      --glass-border: rgba(125, 211, 252, 0.24);
+      --glass-border-hover: rgba(56, 189, 248, 0.82);
+      --title-gradient: linear-gradient(110deg, #0284c7 0%, #7dd3fc 28%, #f0f9ff 46%, #38bdf8 64%, #0369a1 100%);
+      --halo-gradient: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 48%, #1d4ed8 100%);
+      --pill-gradient: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%);
+      --text-primary: #f5fbff;
+      --text-secondary: rgba(224, 242, 254, 0.82);
     }
 
     * {
@@ -49,6 +103,7 @@
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.35s ease;
     }
 
     button, input, a {
@@ -56,12 +111,12 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--gold-300);
+      outline: 2px solid var(--accent-300);
       outline-offset: 3px;
     }
 
     /* ============================================================
-       Layered Atmospheric Leaf Village Background + Parallax
+       Layered Leaf Village Backdrop + Parallax + Canvas Embers
        ============================================================ */
     .bg-village {
       position: fixed;
@@ -72,9 +127,17 @@
       background-position: center 42%;
       background-repeat: no-repeat;
       transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.06);
-      transition: transform 0.35s var(--ease-out-expo);
+      transition: transform 0.35s var(--ease-out-expo), filter 0.5s ease;
       will-change: transform;
       filter: saturate(0.92) contrast(1.06) brightness(0.86);
+    }
+
+    [data-chakra="sharingan"] .bg-village {
+      filter: saturate(0.68) contrast(1.14) brightness(0.72) hue-rotate(-14deg);
+    }
+
+    [data-chakra="rasengan"] .bg-village {
+      filter: saturate(0.82) contrast(1.08) brightness(0.78) hue-rotate(155deg);
     }
 
     .bg-vignette {
@@ -83,11 +146,11 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 38%, rgba(245, 158, 11, 0.16) 0%, rgba(12, 8, 6, 0.58) 44%, rgba(6, 4, 3, 0.92) 86%),
-        linear-gradient(180deg, rgba(7, 5, 4, 0.80) 0%, rgba(10, 7, 5, 0.32) 38%, rgba(7, 5, 4, 0.90) 100%);
+        radial-gradient(circle at 50% 38%, rgba(var(--accent-rgb), 0.18) 0%, rgba(10, 8, 8, 0.58) 44%, rgba(5, 4, 5, 0.92) 86%),
+        linear-gradient(180deg, rgba(6, 5, 5, 0.80) 0%, rgba(8, 7, 7, 0.34) 38%, rgba(6, 5, 5, 0.92) 100%);
+      transition: background 0.5s ease;
     }
 
-    /* Ambient floating chakra embers canvas */
     #emberCanvas {
       position: fixed;
       inset: 0;
@@ -97,7 +160,6 @@
       pointer-events: none;
     }
 
-    /* Mouse-following warm spotlight aura */
     .cursor-glow {
       position: fixed;
       width: 460px;
@@ -105,7 +167,7 @@
       border-radius: 50%;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, rgba(245, 158, 11, 0.04) 40%, transparent 70%);
+      background: radial-gradient(circle, rgba(var(--accent-bright-rgb), 0.14) 0%, rgba(var(--accent-rgb), 0.04) 40%, transparent 70%);
       transform: translate3d(-50%, -50%, 0);
       left: -500px;
       top: -500px;
@@ -113,11 +175,8 @@
       transition: opacity 0.4s ease;
     }
 
-    .cursor-glow.active {
-      opacity: 1;
-    }
+    .cursor-glow.active { opacity: 1; }
 
-    /* Bottom-right interactive Konoha Spiral watermark */
     .spiral-deco {
       position: fixed;
       right: -34px;
@@ -125,10 +184,11 @@
       width: clamp(200px, 28vw, 350px);
       height: clamp(200px, 28vw, 350px);
       z-index: 2;
-      color: rgba(249, 115, 22, 0.18);
-      filter: drop-shadow(0 0 28px rgba(249, 115, 22, 0.28));
+      color: rgba(var(--accent-bright-rgb), 0.19);
+      filter: drop-shadow(0 0 28px rgba(var(--accent-rgb), 0.30));
       pointer-events: none;
       animation: slow-breathe 7s ease-in-out infinite;
+      transition: color 0.45s ease;
     }
 
     @keyframes slow-breathe {
@@ -137,147 +197,215 @@
     }
 
     /* ============================================================
-       Floating Glass Top Navigation Bar
+       Easter Egg: Mangekyo Sharingan Awakening Overlay
+       ============================================================ */
+    .sharingan-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.28) 0%, rgba(10, 2, 4, 0.78) 65%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .sharingan-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mangekyo-eye {
+      width: 210px;
+      height: 210px;
+      filter: drop-shadow(0 0 36px rgba(239, 68, 68, 0.9));
+      transform: scale(0.45) rotate(-90deg);
+      transition: transform 1.1s var(--ease-out-expo);
+    }
+
+    .sharingan-overlay.active .mangekyo-eye {
+      transform: scale(1.08) rotate(270deg);
+    }
+
+    /* ============================================================
+       Floating Glass Top Navigation Bar + Mini-Playlist Player
        ============================================================ */
     .topbar-wrap {
       position: relative;
       z-index: 20;
       width: 100%;
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 18px 24px 0;
+      padding: 16px 22px 0;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 10px 14px 10px 20px;
+      gap: 14px;
+      padding: 9px 12px 9px 18px;
       border-radius: 999px;
-      background: rgba(12, 9, 7, 0.56);
+      background: rgba(12, 9, 8, 0.58);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(247, 211, 119, 0.18);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.4s ease;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
       user-select: none;
       flex-shrink: 0;
+      padding: 2px 4px;
+      border-radius: 999px;
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
-      color: #160c04;
+      background: var(--pill-gradient);
+      color: var(--accent-contrast);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(249, 115, 22, 0.45);
-      transition: transform 0.4s var(--ease-spring);
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.48);
+      transition: transform 0.4s var(--ease-spring), background 0.4s ease;
     }
 
     .brand:hover .brand-mark {
-      transform: rotate(22deg) scale(1.08);
+      transform: rotate(24deg) scale(1.08);
     }
 
-    .brand-mark svg {
-      width: 15px;
-      height: 15px;
+    .brand:active .brand-mark {
+      transform: scale(0.92);
     }
+
+    .brand-mark svg { width: 15px; height: 15px; }
 
     .brand-text {
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: -0.02em;
       text-transform: uppercase;
     }
 
     .brand-white { color: #ffffff; }
-    .brand-orange { color: var(--gold-500); }
+    .brand-accent { color: var(--accent-500); transition: color 0.35s ease; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       list-style: none;
     }
 
-    .nav-links a {
+    .nav-links a,
+    .nav-links button {
       display: inline-flex;
       align-items: center;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 8px 13px;
       border-radius: 999px;
-      color: var(--gold-100);
+      border: none;
+      background: transparent;
+      color: var(--accent-100);
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      opacity: 0.84;
+      opacity: 0.85;
       cursor: pointer;
       transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
     }
 
-    .nav-links a:hover {
-      background: rgba(245, 158, 11, 0.16);
+    .nav-links a:hover,
+    .nav-links button:hover {
+      background: rgba(var(--accent-rgb), 0.16);
       color: #ffffff;
       opacity: 1;
       transform: translateY(-1px);
     }
 
-    /* Top-right Music Player Capsule (ONLY plays when clicked!) */
-    .music-controls {
+    /* Top-right Mini-Playlist Music Controls (Manual Play Only!) */
+    .music-dock {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    .track-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(14, 10, 8, 0.56);
+      color: var(--accent-300);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out-expo), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .track-step-btn:hover {
+      border-color: var(--glass-border-hover);
+      color: #ffffff;
+      background: rgba(var(--accent-rgb), 0.18);
+      transform: translateY(-1px);
+    }
+
+    .track-step-btn:active { transform: scale(0.92); }
+    .track-step-btn svg { width: 14px; height: 14px; }
+
+    .music-pill-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
     }
 
     .music-pill {
       position: relative;
       overflow: hidden;
-      min-height: 40px;
+      min-height: 38px;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 16px;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 244, 209, 0.28);
-      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #ea580c 100%);
-      color: #180d04;
-      font-size: 0.78rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: var(--pill-gradient);
+      color: var(--accent-contrast);
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.36);
-      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.38);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, filter 0.25s ease, background 0.4s ease;
     }
 
     .music-pill:hover {
       transform: translateY(-1.5px);
-      box-shadow: 0 10px 28px rgba(249, 115, 22, 0.54);
+      box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.55);
       filter: brightness(1.06);
     }
 
-    .music-pill:active {
-      transform: scale(0.95);
-    }
+    .music-pill:active { transform: scale(0.95); }
 
-    .music-icon-svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
+    .music-icon-svg { width: 13px; height: 13px; flex-shrink: 0; }
     .icon-pause { display: none; }
     .music-pill.playing .icon-play { display: none; }
     .music-pill.playing .icon-pause { display: block; }
@@ -286,13 +414,13 @@
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 12px;
+      height: 11px;
     }
 
     .eq-bars span {
       width: 2.5px;
-      height: 4px;
-      background: #180d04;
+      height: 3.5px;
+      background: currentColor;
       border-radius: 2px;
       transition: height 0.2s ease;
     }
@@ -304,31 +432,56 @@
 
     @keyframes eq {
       0%, 100% { height: 3px; }
-      50% { height: 12px; }
+      50% { height: 11px; }
+    }
+
+    .track-meta-text {
+      max-width: 136px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+    }
+
+    /* Mini progress bar inside music pill */
+    .music-progress {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .music-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      transition: width 0.25s linear;
     }
 
     .vol-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 40px;
+      height: 38px;
       background: rgba(14, 10, 8, 0.62);
-      border: 1px solid rgba(247, 211, 119, 0.20);
+      border: 1px solid var(--glass-border);
       border-radius: 999px;
-      padding: 0 12px;
-      color: var(--gold-300);
+      padding: 0 11px;
+      color: var(--accent-300);
     }
 
-    .vol-wrap svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
+    .vol-wrap svg { width: 14px; height: 14px; flex-shrink: 0; }
 
     .vol-slider {
-      width: 60px;
+      width: 54px;
       height: 4px;
-      accent-color: var(--gold-500);
+      accent-color: var(--accent-500);
       cursor: pointer;
     }
 
@@ -342,14 +495,13 @@
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 24px 44px;
+      padding: 18px 22px 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    /* Center Profile Presentation */
     .hero-center {
       width: 100%;
       display: flex;
@@ -359,28 +511,87 @@
     }
 
     /* ============================================================
-       Multi-Layered Orbital Chakra Halo + Obito Video Avatar
+       Chakra Mode Switcher Pills
+       ============================================================ */
+    .chakra-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(12, 9, 8, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      margin-bottom: 22px;
+    }
+
+    .chakra-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-out-expo);
+    }
+
+    .chakra-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .chakra-btn.active {
+      background: rgba(var(--accent-rgb), 0.22);
+      border-color: var(--glass-border-hover);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.28);
+    }
+
+    .chakra-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-konoha { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .dot-sharingan { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .dot-rasengan { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+    /* ============================================================
+       Orbital Chakra Halo + Obito Video Avatar + Kamui Vortex
        ============================================================ */
     .avatar-stage {
       position: relative;
-      width: clamp(198px, 25vw, 252px);
-      height: clamp(198px, 25vw, 252px);
+      width: clamp(192px, 24vw, 244px);
+      height: clamp(192px, 24vw, 244px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      perspective: 800px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
     }
 
-    /* Outer pulsing chakra corona */
     .chakra-corona {
       position: absolute;
       inset: -14px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.45) 0%, rgba(245, 158, 11, 0.16) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(var(--accent-bright-rgb), 0.46) 0%, rgba(var(--accent-rgb), 0.16) 45%, transparent 72%);
       filter: blur(14px);
       animation: corona-pulse 4.5s ease-in-out infinite;
       pointer-events: none;
+      transition: background 0.45s ease;
     }
 
     @keyframes corona-pulse {
@@ -388,7 +599,6 @@
       50% { transform: scale(1.06); opacity: 1; }
     }
 
-    /* Slow orbiting conic-gradient ring */
     .chakra-orbit {
       position: absolute;
       inset: -6px;
@@ -396,21 +606,58 @@
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        rgba(251, 191, 36, 0.95) 55deg,
-        rgba(249, 115, 22, 0.9) 115deg,
+        rgba(var(--accent-light-rgb), 0.95) 55deg,
+        rgba(var(--accent-bright-rgb), 0.9) 115deg,
         transparent 165deg,
         transparent 215deg,
-        rgba(253, 224, 71, 0.85) 275deg,
-        rgba(234, 88, 12, 0.9) 325deg,
+        rgba(var(--accent-light-rgb), 0.85) 275deg,
+        rgba(var(--accent-rgb), 0.9) 325deg,
         transparent 360deg
       );
       animation: orbit-spin 9s linear infinite;
-      filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.65));
+      filter: drop-shadow(0 0 12px rgba(var(--accent-rgb), 0.65));
       pointer-events: none;
     }
 
     @keyframes orbit-spin {
       to { transform: rotate(360deg); }
+    }
+
+    /* Kamui Spatial Vortex Ring (activated on clicking Obito avatar) */
+    .kamui-vortex {
+      position: absolute;
+      inset: -26px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(var(--accent-rgb), 0.55) 0deg 14deg,
+        transparent 14deg 36deg
+      );
+      mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 74%);
+    }
+
+    .avatar-stage.kamui-active .kamui-vortex {
+      animation: kamui-warp 0.85s var(--ease-out-expo) forwards;
+    }
+
+    .avatar-stage.kamui-active .solar-halo {
+      animation: kamui-pull 0.75s var(--ease-out-expo);
+    }
+
+    @keyframes kamui-warp {
+      0% { opacity: 0; transform: scale(1.35) rotate(0deg); }
+      35% { opacity: 0.95; transform: scale(1.0) rotate(160deg); }
+      100% { opacity: 0; transform: scale(0.75) rotate(360deg); }
+    }
+
+    @keyframes kamui-pull {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.92) rotate(-6deg); }
+      100% { transform: scale(1) rotate(0deg); }
     }
 
     .solar-halo {
@@ -420,18 +667,14 @@
       height: 100%;
       border-radius: 50%;
       padding: 5px;
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #dc2626 100%);
-      box-shadow:
-        0 0 32px rgba(245, 158, 11, 0.55),
-        0 18px 42px rgba(0, 0, 0, 0.6);
-      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease;
+      background: var(--halo-gradient);
+      box-shadow: 0 0 32px rgba(var(--accent-rgb), 0.55), 0 18px 42px rgba(0, 0, 0, 0.6);
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease, background 0.45s ease;
     }
 
     .avatar-stage:hover .solar-halo {
       transform: scale(1.035);
-      box-shadow:
-        0 0 48px rgba(251, 191, 36, 0.78),
-        0 22px 50px rgba(0, 0, 0, 0.68);
+      box-shadow: 0 0 48px rgba(var(--accent-rgb), 0.82), 0 22px 50px rgba(0, 0, 0, 0.68);
     }
 
     .avatar-inner {
@@ -452,63 +695,47 @@
       display: block;
     }
 
-    /* Status Pill */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+    .kamui-hint {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(14, 10, 8, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(247, 211, 119, 0.24);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      background: rgba(12, 8, 7, 0.86);
+      border: 1px solid var(--glass-border-hover);
+      color: var(--accent-100);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold-100);
-      margin-bottom: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
+      pointer-events: none;
     }
 
-    .status-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #f59e0b;
-      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
-      animation: dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    .avatar-stage:hover .kamui-hint {
+      opacity: 1;
+      transform: translateX(-50%) translateY(2px);
     }
 
-    @keyframes dot-ping {
-      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
-      70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-    }
-
-    /* Liquid-Gold Shimmering Display Name (Vietnamese-safe padding) */
+    /* Metallic Shimmering Display Name */
     .hero-title {
-      padding: 0.24em 0 0.06em;
-      font-size: clamp(2.1rem, 5.8vw, 4.4rem);
+      padding: 0.22em 0 0.05em;
+      font-size: clamp(2.05rem, 5.6vw, 4.3rem);
       font-weight: 900;
       letter-spacing: 0.06em;
       text-indent: 0.06em;
       text-transform: uppercase;
       line-height: 1.3;
-      background: linear-gradient(
-        110deg,
-        #c98216 0%,
-        #f7d377 28%,
-        #fff9e6 46%,
-        #f3c356 64%,
-        #c98216 100%
-      );
+      background: var(--title-gradient);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(245, 158, 11, 0.28));
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(var(--accent-rgb), 0.30));
       animation: gold-shimmer 7s linear infinite;
       user-select: none;
     }
@@ -518,22 +745,80 @@
       100% { background-position: 220% center; }
     }
 
-    .hero-bio {
-      max-width: 520px;
+    /* Shinobi Profile Trigger + Status Row */
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 2px;
-      font-size: 0.94rem;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
     }
 
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-100);
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-500);
+      animation: dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes dot-ping {
+      0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0); }
+      100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+    }
+
+    .shinobi-open-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border-hover);
+      background: rgba(var(--accent-rgb), 0.16);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out-expo), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .shinobi-open-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(var(--accent-rgb), 0.28);
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.30);
+    }
+
+    .shinobi-open-btn:active { transform: scale(0.95); }
+    .shinobi-open-btn svg { width: 14px; height: 14px; }
+
     /* ============================================================
-       Interactive 3D Tilt + Spotlight Glass Contact Grid
+       4 Interactive 3D Tilt + Spotlight Glass Contact Cards
        ============================================================ */
     .action-dock {
       width: 100%;
       max-width: 920px;
-      margin-top: 30px;
+      margin-top: 24px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
@@ -566,23 +851,17 @@
         box-shadow 0.3s ease;
     }
 
-    /* Mouse-tracked inner spotlight glow */
     .action-btn::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(
-        220px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(251, 191, 36, 0.22),
-        transparent 68%
-      );
+      background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.24), transparent 68%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
     }
 
-    /* Diagonal glass light sweep on hover */
     .action-btn::after {
       content: "";
       position: absolute;
@@ -590,7 +869,7 @@
       left: -130%;
       width: 70%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 248, 224, 0.16), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
       transform: skewX(-22deg);
       transition: left 0.65s var(--ease-out-expo);
       pointer-events: none;
@@ -598,21 +877,16 @@
 
     .action-btn:hover {
       --ty: -4px;
-      background: rgba(24, 16, 11, 0.72);
+      background: var(--glass-hover);
       border-color: var(--glass-border-hover);
       box-shadow:
         0 20px 42px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(245, 158, 11, 0.24),
-        inset 0 1px 0 rgba(255, 244, 209, 0.24);
+        0 0 28px rgba(var(--accent-rgb), 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    .action-btn:hover::before {
-      opacity: 1;
-    }
-
-    .action-btn:hover::after {
-      left: 160%;
-    }
+    .action-btn:hover::before { opacity: 1; }
+    .action-btn:hover::after { left: 160%; }
 
     .action-btn:active {
       --ty: 0px;
@@ -626,9 +900,9 @@
       width: 44px;
       height: 44px;
       border-radius: 13px;
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.20), rgba(234, 88, 12, 0.10));
-      border: 1px solid rgba(251, 191, 36, 0.32);
-      color: var(--gold-300);
+      background: rgba(var(--accent-rgb), 0.16);
+      border: 1px solid rgba(var(--accent-rgb), 0.34);
+      color: var(--accent-300);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -639,15 +913,12 @@
 
     .action-btn:hover .btn-icon {
       transform: scale(1.1) rotate(-4deg);
-      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+      background: var(--pill-gradient);
       border-color: rgba(255, 255, 255, 0.4);
-      color: #160c04;
+      color: var(--accent-contrast);
     }
 
-    .btn-icon svg {
-      width: 21px;
-      height: 21px;
-    }
+    .btn-icon svg { width: 21px; height: 21px; }
 
     .btn-text {
       position: relative;
@@ -670,7 +941,7 @@
     .btn-sub {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--gold-300);
+      color: var(--accent-300);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -680,7 +951,7 @@
     .btn-arrow {
       position: relative;
       z-index: 2;
-      color: rgba(247, 211, 119, 0.55);
+      color: rgba(var(--accent-light-rgb), 0.55);
       display: flex;
       align-items: center;
       transition: transform 0.3s var(--ease-out-expo), color 0.25s ease;
@@ -688,15 +959,11 @@
 
     .action-btn:hover .btn-arrow {
       transform: translate(2px, -2px);
-      color: var(--gold-100);
+      color: var(--accent-100);
     }
 
-    .btn-arrow svg {
-      width: 16px;
-      height: 16px;
-    }
+    .btn-arrow svg { width: 16px; height: 16px; }
 
-    /* Checkmark swap on Phone Copy */
     .icon-check { display: none; }
     .action-btn.copied .icon-phone-svg { display: none; }
     .action-btn.copied .icon-check { display: block; }
@@ -706,11 +973,282 @@
       border-color: rgba(167, 243, 208, 0.5);
     }
 
-    /* Smooth Chakra Ripple */
+    /* ============================================================
+       Interactive Naruto / Obito Quote Box
+       ============================================================ */
+    .quote-box {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 20px;
+      padding: 13px 20px;
+      border-radius: 18px;
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .quote-box:hover {
+      border-color: var(--glass-border-hover);
+      background: var(--glass-hover);
+      transform: translateY(-2px);
+    }
+
+    .quote-content {
+      flex: 1;
+      min-width: 0;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-out-expo);
+    }
+
+    .quote-content.switching {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    .quote-text {
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .quote-author {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-300);
+    }
+
+    .quote-refresh {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid var(--glass-border);
+      color: var(--accent-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.45s var(--ease-out-expo), color 0.25s ease;
+    }
+
+    .quote-box:hover .quote-refresh {
+      transform: rotate(120deg);
+      color: #ffffff;
+    }
+
+    .quote-refresh svg { width: 15px; height: 15px; }
+
+    /* ============================================================
+       Shinobi Profile Card Modal (Bingo Book / Ninja ID)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 3, 4, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .shinobi-modal {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 26px;
+      background: rgba(16, 11, 10, 0.92);
+      border: 1px solid var(--glass-border-hover);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(var(--accent-rgb), 0.24);
+      padding: 26px 24px 24px;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.38s var(--ease-out-expo);
+      overflow: hidden;
+    }
+
+    .modal-backdrop.open .shinobi-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .shinobi-modal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--pill-gradient);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 18px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--pill-gradient);
+      color: var(--accent-contrast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-crest svg { width: 19px; height: 19px; }
+
+    .modal-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-300);
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .modal-close:hover {
+      background: rgba(var(--accent-rgb), 0.22);
+      color: #ffffff;
+      transform: rotate(90deg);
+    }
+
+    .modal-close svg { width: 17px; height: 17px; }
+
+    .shinobi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .shinobi-stat {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+
+    .shinobi-stat.full {
+      grid-column: 1 / -1;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--accent-300);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+
+    .chakra-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chakra-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.16);
+      border: 1px solid var(--glass-border);
+      color: var(--accent-100);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-cta {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 12px;
+      border: none;
+      background: var(--pill-gradient);
+      color: var(--accent-contrast);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out-expo), filter 0.2s ease;
+    }
+
+    .modal-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .modal-cta:active { transform: scale(0.97); }
+
+    /* ============================================================
+       Ripple, Reveal, Toast & Footer
+       ============================================================ */
     .ripple {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(249, 115, 22, 0.25) 60%, transparent 100%);
+      background: radial-gradient(circle, rgba(var(--accent-light-rgb), 0.46) 0%, rgba(var(--accent-rgb), 0.25) 60%, transparent 100%);
       transform: scale(0);
       opacity: 1;
       pointer-events: none;
@@ -719,52 +1257,46 @@
     }
 
     @keyframes ripple-expand {
-      to {
-        transform: scale(2.8);
-        opacity: 0;
-      }
+      to { transform: scale(2.8); opacity: 0; }
     }
 
-    /* Staggered Cinematic Entrance */
     .reveal {
       opacity: 0;
       transform: translateY(18px) scale(0.985);
-      animation: cinematic-in 0.75s var(--ease-out-expo) forwards;
+      animation: cinematic-in 0.72s var(--ease-out-expo) forwards;
     }
-    .d-1 { animation-delay: 0.05s; }
-    .d-2 { animation-delay: 0.14s; }
-    .d-3 { animation-delay: 0.24s; }
-    .d-4 { animation-delay: 0.34s; }
-    .d-5 { animation-delay: 0.44s; }
+    .d-1 { animation-delay: 0.04s; }
+    .d-2 { animation-delay: 0.12s; }
+    .d-3 { animation-delay: 0.20s; }
+    .d-4 { animation-delay: 0.28s; }
+    .d-5 { animation-delay: 0.36s; }
+    .d-6 { animation-delay: 0.44s; }
 
     @keyframes cinematic-in {
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Floating Toast */
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translate(-50%, 18px) scale(0.95);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(16, 11, 8, 0.92);
+      gap: 9px;
+      background: rgba(14, 10, 9, 0.94);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      color: var(--gold-100);
+      border: 1px solid var(--glass-border-hover);
+      color: var(--accent-100);
       padding: 11px 20px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.24);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--accent-rgb), 0.26);
       opacity: 0;
       pointer-events: none;
-      z-index: 80;
+      z-index: 150;
+      max-width: calc(100vw - 32px);
       transition: transform 0.35s var(--ease-out-expo), opacity 0.28s ease;
     }
 
@@ -777,48 +1309,41 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 10px #fbbf24;
+      background: var(--accent-500);
+      box-shadow: 0 0 10px var(--accent-500);
+      flex-shrink: 0;
     }
 
-    /* Footer */
     .footer {
       position: relative;
       z-index: 10;
       text-align: center;
-      padding: 0 20px 22px;
-      font-size: 0.76rem;
+      padding: 0 20px 20px;
+      font-size: 0.74rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
-      color: rgba(255, 244, 209, 0.46);
+      letter-spacing: 0.05em;
+      color: rgba(255, 244, 209, 0.48);
     }
 
-    /* ============================================================
-       Responsive Breakpoints (1440 / 1024 / 768 / 375)
-       ============================================================ */
-    @media (max-width: 960px) {
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
       .nav-links { display: none; }
       .action-dock {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 560px;
+        max-width: 580px;
       }
     }
 
-    @media (max-width: 560px) {
-      .topbar-wrap { padding: 14px 14px 0; }
-      .topbar { padding: 8px 10px 8px 14px; }
+    @media (max-width: 600px) {
+      .topbar-wrap { padding: 12px 12px 0; }
+      .topbar { padding: 8px 10px 8px 12px; gap: 8px; }
       .vol-wrap { display: none; }
-      .stage { padding: 18px 16px 32px; }
-      .hero-title {
-        letter-spacing: 0.04em;
-        text-indent: 0.04em;
-      }
-      .hero-bio { font-size: 0.88rem; }
-      .action-dock {
-        grid-template-columns: 1fr;
-        gap: 11px;
-        margin-top: 24px;
-      }
+      .track-meta-text { max-width: 86px; }
+      .stage { padding: 14px 14px 28px; }
+      .chakra-btn { padding: 6px 10px; font-size: 0.70rem; }
+      .hero-title { letter-spacing: 0.04em; text-indent: 0.04em; }
+      .action-dock { grid-template-columns: 1fr; gap: 11px; margin-top: 20px; }
+      .shinobi-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -838,6 +1363,26 @@
   <canvas id="emberCanvas" aria-hidden="true"></canvas>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
+  <!-- Easter Egg Mangekyo Sharingan Overlay -->
+  <div class="sharingan-overlay" id="sharinganOverlay" aria-hidden="true">
+    <svg class="mangekyo-eye" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="eyeRed" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ef4444" />
+          <stop offset="72%" stop-color="#b91c1c" />
+          <stop offset="100%" stop-color="#450a0a" />
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="url(#eyeRed)" stroke="#111" stroke-width="8" />
+      <!-- Obito / Kakashi 3-blade Kamui Mangekyo pattern -->
+      <path d="M100 100 C100 54 134 26 168 42 C136 56 126 78 124 100 Z" fill="#090406" />
+      <path d="M100 100 C138 124 148 164 116 184 C120 152 108 130 88 118 Z" fill="#090406" />
+      <path d="M100 100 C62 124 22 106 24 72 C52 90 76 92 94 82 Z" fill="#090406" />
+      <circle cx="100" cy="100" r="30" fill="none" stroke="#090406" stroke-width="10" />
+      <circle cx="100" cy="100" r="14" fill="#ef4444" stroke="#090406" stroke-width="6" />
+    </svg>
+  </div>
+
   <!-- Bottom-right glowing Konoha spiral watermark -->
   <svg class="spiral-deco" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M52 52c0-6 5-10 10-10 8 0 14 7 14 15 0 12-10 21-22 21-16 0-28-13-28-29 0-19 15-34 35-34 9 0 17 3 23 8" />
@@ -845,39 +1390,61 @@
     <path d="M62 15l12-7-4 13" />
   </svg>
 
-  <!-- Floating Glass Header -->
+  <!-- Floating Glass Topbar -->
   <div class="topbar-wrap reveal d-1">
     <header class="topbar">
-      <a href="#" class="brand" aria-label="Nguyễn Thái Hòa">
+      <!-- Clicking 3x triggers Mangekyo Sharingan Easter Egg -->
+      <button type="button" class="brand" id="konohaBrand" aria-label="Nguyễn Thái Hòa — Logo Làng Lá" title="Bấm 3 lần để mở bí mật Nhẫn giả">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
             <path d="M52 52c0-6 5-10 10-10 8 0 14 7 14 15 0 12-10 21-22 21-16 0-28-13-28-29 0-19 15-34 35-34 9 0 17 3 23 8" />
             <path d="M26 74L14 86" />
           </svg>
         </span>
-        <span class="brand-text"><span class="brand-white">THÁI HÒA</span><span class="brand-orange">.CV</span></span>
-      </a>
+        <span class="brand-text"><span class="brand-white">THÁI HÒA</span><span class="brand-accent">.CV</span></span>
+      </button>
 
       <ul class="nav-links">
         <li><a href="https://zalo.me/0962128979" target="_blank" rel="noopener noreferrer">Zalo</a></li>
         <li><a href="#copy-phone" id="navPhoneLink">Điện thoại</a></li>
         <li><a href="https://www.facebook.com/detozvn" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="https://www.instagram.com/thoa.vn/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><button type="button" id="navProfileBtn">Hồ sơ</button></li>
       </ul>
 
-      <div class="music-controls">
-        <button type="button" class="music-pill interactive" id="musicBtn" aria-label="Phát hoặc tạm dừng nhạc nền Naruto" aria-pressed="false">
-          <svg class="music-icon-svg icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      <!-- Top-right Mini-Playlist Music Controls (ONLY plays when clicked!) -->
+      <div class="music-dock">
+        <button type="button" class="track-step-btn interactive" id="prevTrackBtn" aria-label="Bài trước" title="Bài trước">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="19 20 9 12 19 4 19 20"></polygon>
+            <rect x="5" y="4" width="2.5" height="16"></rect>
           </svg>
-          <svg class="music-icon-svg icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </button>
+
+        <div class="music-pill-wrap">
+          <button type="button" class="music-pill interactive" id="musicBtn" aria-label="Phát hoặc tạm dừng nhạc nền Naruto" aria-pressed="false">
+            <svg class="music-icon-svg icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <svg class="music-icon-svg icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="track-meta-text" id="musicLabel">Phát nhạc</span>
+            <span class="music-progress" aria-hidden="true">
+              <span class="music-progress-fill" id="musicProgressFill"></span>
+            </span>
+          </button>
+        </div>
+
+        <button type="button" class="track-step-btn interactive" id="nextTrackBtn" aria-label="Bài tiếp theo" title="Bài tiếp theo">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <rect x="16.5" y="4" width="2.5" height="16"></rect>
           </svg>
-          <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span id="musicLabel">Phát nhạc</span>
         </button>
 
         <div class="vol-wrap" title="Âm lượng nhạc nền">
@@ -902,12 +1469,29 @@
   <!-- Hero Stage -->
   <main class="stage">
     <section class="hero-center">
-      <!-- Multi-layered Orbital Chakra Halo + Obito Video Avatar -->
-      <div class="avatar-stage reveal d-2">
-        <div class="chakra-corona" aria-hidden="true"></div>
-        <div class="chakra-orbit" aria-hidden="true"></div>
-        <div class="solar-halo">
-          <div class="avatar-inner">
+      <!-- Chakra Mode Switcher -->
+      <div class="chakra-switcher reveal d-1" role="group" aria-label="Chọn chế độ Chakra">
+        <button type="button" class="chakra-btn active" data-mode="konoha">
+          <span class="chakra-dot dot-konoha" aria-hidden="true"></span>
+          <span>Konoha</span>
+        </button>
+        <button type="button" class="chakra-btn" data-mode="sharingan">
+          <span class="chakra-dot dot-sharingan" aria-hidden="true"></span>
+          <span>Sharingan</span>
+        </button>
+        <button type="button" class="chakra-btn" data-mode="rasengan">
+          <span class="chakra-dot dot-rasengan" aria-hidden="true"></span>
+          <span>Rasengan</span>
+        </button>
+      </div>
+
+      <!-- Orbital Chakra Halo + Obito Video Avatar (Click to trigger Kamui!) -->
+      <button type="button" class="avatar-stage reveal d-2" id="avatarStageBtn" aria-label="Avatar động Obito — bấm để kích hoạt Kamui">
+        <span class="chakra-corona" aria-hidden="true"></span>
+        <span class="chakra-orbit" aria-hidden="true"></span>
+        <span class="kamui-vortex" aria-hidden="true"></span>
+        <span class="solar-halo">
+          <span class="avatar-inner">
             <video
               id="avatarVideo"
               class="avatar-video"
@@ -919,25 +1503,31 @@
               preload="auto"
               aria-label="Avatar động Obito"
             ></video>
-          </div>
-        </div>
-      </div>
-
-      <div class="status-pill reveal d-3">
-        <span class="status-pulse" aria-hidden="true"></span>
-        <span>Konoha Profile · Sẵn sàng kết nối</span>
-      </div>
+          </span>
+        </span>
+        <span class="kamui-hint" aria-hidden="true">Bấm kích hoạt Kamui</span>
+      </button>
 
       <h1 class="hero-title reveal d-3">NGUYỄN THÁI HÒA</h1>
 
-      <p class="hero-bio reveal d-4">
-        Chào mừng bạn ghé thăm trang thông tin cá nhân của mình.
-        Chọn một kênh liên hệ bên dưới để kết nối nhanh nhé.
-      </p>
+      <div class="hero-meta-row reveal d-3">
+        <div class="status-pill">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>Làng Lá · Sẵn sàng kết nối</span>
+        </div>
+        <button type="button" class="shinobi-open-btn interactive" id="openProfileBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Hồ sơ Nhẫn giả</span>
+        </button>
+      </div>
 
       <!-- 4 Interactive 3D Tilt + Spotlight Glass Cards -->
-      <nav class="action-dock reveal d-5" aria-label="Các kênh liên hệ chính">
-        <!-- Zalo -->
+      <nav class="action-dock reveal d-4" aria-label="Các kênh liên hệ chính">
         <a href="https://zalo.me/0962128979" target="_blank" rel="noopener noreferrer" class="action-btn interactive tilt-card">
           <span class="btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -956,7 +1546,6 @@
           </span>
         </a>
 
-        <!-- Gọi điện (Auto-copy phone) -->
         <button type="button" id="phoneCardBtn" class="action-btn interactive tilt-card" aria-label="Sao chép số điện thoại 0962 128 979">
           <span class="btn-icon" aria-hidden="true">
             <svg class="icon-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -978,7 +1567,6 @@
           </span>
         </button>
 
-        <!-- Facebook -->
         <a href="https://www.facebook.com/detozvn" target="_blank" rel="noopener noreferrer" class="action-btn interactive tilt-card">
           <span class="btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -997,7 +1585,6 @@
           </span>
         </a>
 
-        <!-- Instagram -->
         <a href="https://www.instagram.com/thoa.vn/" target="_blank" rel="noopener noreferrer" class="action-btn interactive tilt-card">
           <span class="btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1018,12 +1605,88 @@
           </span>
         </a>
       </nav>
+
+      <!-- Interactive Naruto / Obito Quote Box -->
+      <button type="button" class="quote-box interactive reveal d-5" id="quoteBox" aria-label="Bấm để đổi câu trích dẫn Naruto">
+        <div class="quote-content" id="quoteContent">
+          <p class="quote-text" id="quoteText">“Trong thế giới Nhẫn giả, những kẻ phá vỡ luật lệ bị coi là rác rưởi — nhưng những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”</p>
+          <p class="quote-author" id="quoteAuthor">— Obito Uchiha</p>
+        </div>
+        <span class="quote-refresh" aria-hidden="true" title="Đổi câu trích dẫn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </span>
+      </button>
     </section>
   </main>
 
-  <footer class="footer reveal d-5">© 2026 Nguyễn Thái Hòa · Konoha Profile</footer>
+  <footer class="footer reveal d-6">© 2026 Nguyễn Thái Hòa · Konoha Profile</footer>
 
-  <!-- Naruto OST Background Music (ONLY plays when user clicks top-right Play button) -->
+  <!-- Shinobi Profile Card Modal (Bingo Book / Ninja ID) -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="shinobi-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-crest" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M52 52c0-6 5-10 10-10 8 0 14 7 14 15 0 12-10 21-22 21-16 0-28-13-28-29 0-19 15-34 35-34 9 0 17 3 23 8" />
+              <path d="M26 74L14 86" />
+            </svg>
+          </div>
+          <div>
+            <div class="modal-kicker">Konohagakure · Shinobi ID</div>
+            <h2 class="modal-title" id="modalTitle">Hồ Sơ Nhẫn Giả</h2>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeProfileBtn" aria-label="Đóng hồ sơ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="shinobi-grid">
+        <div class="shinobi-stat">
+          <div class="stat-label">Họ và tên</div>
+          <div class="stat-value">Nguyễn Thái Hòa</div>
+        </div>
+        <div class="shinobi-stat">
+          <div class="stat-label">Xuất thân</div>
+          <div class="stat-value">Làng Lá (Konoha)</div>
+        </div>
+        <div class="shinobi-stat">
+          <div class="stat-label">Cấp bậc</div>
+          <div class="stat-value">Jonin · Konoha</div>
+        </div>
+        <div class="shinobi-stat">
+          <div class="stat-label">Liên hệ nhanh</div>
+          <div class="stat-value">0962 128 979</div>
+        </div>
+        <div class="shinobi-stat full">
+          <div class="stat-label">Hệ Chakra &amp; Nhẫn thuật</div>
+          <div class="chakra-tags">
+            <span class="chakra-tag">Hỏa Độn</span>
+            <span class="chakra-tag">Phong Độn</span>
+            <span class="chakra-tag">Kamui</span>
+            <span class="chakra-tag">Sharingan</span>
+          </div>
+        </div>
+        <div class="shinobi-stat full">
+          <div class="stat-label">Sở thích &amp; Nhẫn đạo</div>
+          <div class="stat-value">Anime Naruto, công nghệ, âm nhạc &amp; kết nối những người bạn đồng hành.</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-cta interactive" id="modalCopyPhoneBtn">Sao chép SĐT · 0962 128 979</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Naruto OST Audio Element (ONLY plays when clicking top-right Play button) -->
   <audio id="bgmAudio" src="./naruto-bgm.mp3" loop preload="metadata"></audio>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -1033,6 +1696,7 @@
 
   <script>
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rootEl = document.documentElement;
 
     /* 1. Ensure muted looping Obito video plays smoothly */
     const avatarVideo = document.getElementById('avatarVideo');
@@ -1041,7 +1705,18 @@
       avatarVideo.play().catch(() => {});
     }
 
-    /* 2. Tactile Chakra Ripple on click/tap */
+    /* 2. Toast helper */
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+    function showToast(message) {
+      toastText.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    }
+
+    /* 3. Chakra Ripple on interactive buttons */
     document.querySelectorAll('.interactive').forEach((el) => {
       el.addEventListener('pointerdown', (e) => {
         const rect = el.getBoundingClientRect();
@@ -1056,7 +1731,148 @@
       });
     });
 
-    /* 3. 3D Magnetic Tilt + Spotlight Tracking on Contact Cards */
+    /* 4. Chakra Mode Switcher (Konoha / Sharingan / Rasengan) */
+    const CHAKRA_PALETTES = {
+      konoha: { core: '#fef08a', mid: 'rgba(249, 115, 22, 0.85)', edge: 'rgba(249, 115, 22, 0)', leaf: '#f59e0b', label: 'Konoha (Cam – Vàng)' },
+      sharingan: { core: '#fecdd3', mid: 'rgba(239, 68, 68, 0.88)', edge: 'rgba(220, 38, 38, 0)', leaf: '#ef4444', label: 'Sharingan (Đỏ – Đen)' },
+      rasengan: { core: '#e0f2fe', mid: 'rgba(56, 189, 248, 0.88)', edge: 'rgba(14, 165, 233, 0)', leaf: '#38bdf8', label: 'Rasengan (Xanh Chakra)' }
+    };
+
+    let currentChakra = 'konoha';
+    const chakraBtns = document.querySelectorAll('.chakra-btn');
+
+    function setChakraMode(mode, notify) {
+      if (!CHAKRA_PALETTES[mode]) return;
+      currentChakra = mode;
+      rootEl.setAttribute('data-chakra', mode);
+      chakraBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      try { localStorage.setItem('thaihoa-chakra', mode); } catch (_) {}
+      if (notify) showToast('Chế độ Chakra: ' + CHAKRA_PALETTES[mode].label);
+    }
+
+    try {
+      const savedMode = localStorage.getItem('thaihoa-chakra');
+      if (savedMode && CHAKRA_PALETTES[savedMode]) setChakraMode(savedMode, false);
+    } catch (_) {}
+
+    chakraBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setChakraMode(btn.dataset.mode, true));
+    });
+
+    /* 5. Kamui Vortex + Obito Quote on Avatar Click */
+    const avatarStageBtn = document.getElementById('avatarStageBtn');
+    const kamuiLines = [
+      'Kamui! — Không gian đã bị bẻ cong quanh Obito.',
+      'Kamui! — “Những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”',
+      'Kamui! — “Khi một người học cách yêu thương, họ phải chấp nhận nỗi đau.”',
+      'Kamui! — “Ta là người sẽ mở ra con đường của riêng mình.”'
+    ];
+    let kamuiIdx = 0;
+
+    avatarStageBtn.addEventListener('click', () => {
+      avatarStageBtn.classList.remove('kamui-active');
+      void avatarStageBtn.offsetWidth;
+      avatarStageBtn.classList.add('kamui-active');
+      showToast(kamuiLines[kamuiIdx % kamuiLines.length]);
+      kamuiIdx++;
+    });
+
+    /* 6. Easter Egg: Click Konoha Brand 3x within 1.5s -> Mangekyo Sharingan Awakening */
+    const konohaBrand = document.getElementById('konohaBrand');
+    const sharinganOverlay = document.getElementById('sharinganOverlay');
+    let brandClicks = 0;
+    let brandTimer = null;
+
+    konohaBrand.addEventListener('click', () => {
+      brandClicks++;
+      clearTimeout(brandTimer);
+      if (brandClicks >= 3) {
+        brandClicks = 0;
+        setChakraMode('sharingan', false);
+        sharinganOverlay.classList.add('active');
+        showToast('Mangekyō Sharingan đã thức tỉnh!');
+        setTimeout(() => sharinganOverlay.classList.remove('active'), 1350);
+      } else {
+        brandTimer = setTimeout(() => { brandClicks = 0; }, 1400);
+      }
+    });
+
+    /* 7. Shinobi Profile Card Modal */
+    const profileModal = document.getElementById('profileModal');
+    function openProfileModal() {
+      profileModal.classList.add('open');
+      profileModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeProfileModal() {
+      profileModal.classList.remove('open');
+      profileModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
+    document.getElementById('navProfileBtn').addEventListener('click', openProfileModal);
+    document.getElementById('closeProfileBtn').addEventListener('click', closeProfileModal);
+    profileModal.addEventListener('click', (e) => {
+      if (e.target === profileModal) closeProfileModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && profileModal.classList.contains('open')) closeProfileModal();
+    });
+
+    /* 8. Interactive Quote Box */
+    const QUOTES = [
+      { text: '“Trong thế giới Nhẫn giả, những kẻ phá vỡ luật lệ bị coi là rác rưởi — nhưng những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”', author: '— Obito Uchiha' },
+      { text: '“Tôi không bao giờ nuốt lời — đó chính là Nhẫn đạo của tôi!”', author: '— Naruto Uzumaki' },
+      { text: '“Nơi nào có người nghĩ về bạn, nơi đó chính là nhà.”', author: '— Jiraiya' },
+      { text: '“Làm việc chăm chỉ là vô nghĩa với những kẻ không tin vào chính bản thân mình.”', author: '— Naruto Uzumaki' },
+      { text: '“Sức mạnh thực sự không nằm ở việc chưa từng gục ngã, mà là luôn đứng dậy sau mỗi lần vấp ngã.”', author: '— Kakashi Hatake' },
+      { text: '“Đừng đánh giá ai qua vẻ bề ngoài hay định kiến, hãy nhìn vào con đường họ chọn bước đi.”', author: '— Itachi Uchiha' }
+    ];
+    let quoteIdx = 0;
+    const quoteContent = document.getElementById('quoteContent');
+    const quoteTextEl = document.getElementById('quoteText');
+    const quoteAuthorEl = document.getElementById('quoteAuthor');
+
+    document.getElementById('quoteBox').addEventListener('click', () => {
+      quoteIdx = (quoteIdx + 1) % QUOTES.length;
+      quoteContent.classList.add('switching');
+      setTimeout(() => {
+        quoteTextEl.textContent = QUOTES[quoteIdx].text;
+        quoteAuthorEl.textContent = QUOTES[quoteIdx].author;
+        quoteContent.classList.remove('switching');
+      }, 210);
+    });
+
+    /* 9. Phone Auto-Copy with Checkmark Feedback */
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (_) {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+        showToast(successMsg);
+      }
+    }
+
+    const phoneCardBtn = document.getElementById('phoneCardBtn');
+    let copyIconTimer;
+    function handleCopyPhone(e) {
+      if (e) e.preventDefault();
+      copyText('0962128979', 'Đã sao chép SĐT: 0962 128 979');
+      phoneCardBtn.classList.add('copied');
+      clearTimeout(copyIconTimer);
+      copyIconTimer = setTimeout(() => phoneCardBtn.classList.remove('copied'), 1600);
+    }
+
+    phoneCardBtn.addEventListener('click', handleCopyPhone);
+    document.getElementById('navPhoneLink').addEventListener('click', handleCopyPhone);
+    document.getElementById('modalCopyPhoneBtn').addEventListener('click', handleCopyPhone);
+
+    /* 10. 3D Magnetic Tilt + Spotlight Tracking + Parallax */
     if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
@@ -1065,21 +1881,17 @@
           const y = e.clientY - rect.top;
           const px = x / rect.width;
           const py = y / rect.height;
-          const rx = ((0.5 - py) * 9).toFixed(2) + 'deg';
-          const ry = ((px - 0.5) * 9).toFixed(2) + 'deg';
           card.style.setProperty('--mx', x + 'px');
           card.style.setProperty('--my', y + 'px');
-          card.style.setProperty('--rx', rx);
-          card.style.setProperty('--ry', ry);
+          card.style.setProperty('--rx', ((0.5 - py) * 9).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ((px - 0.5) * 9).toFixed(2) + 'deg');
         });
-
         card.addEventListener('mouseleave', () => {
           card.style.setProperty('--rx', '0deg');
           card.style.setProperty('--ry', '0deg');
         });
       });
 
-      /* Subtle Parallax on Leaf Village Background + Cursor Spotlight */
       const bgVillage = document.getElementById('bgVillage');
       const cursorGlow = document.getElementById('cursorGlow');
       window.addEventListener('mousemove', (e) => {
@@ -1091,13 +1903,10 @@
         cursorGlow.style.top = e.clientY + 'px';
         cursorGlow.classList.add('active');
       });
-
-      document.addEventListener('mouseleave', () => {
-        cursorGlow.classList.remove('active');
-      });
+      document.addEventListener('mouseleave', () => cursorGlow.classList.remove('active'));
     }
 
-    /* 4. Floating Golden Chakra Embers & Drifting Leaves Canvas */
+    /* 11. Floating Chakra Embers & Leaves Canvas (Adapts to Chakra Mode) */
     if (!reducedMotion) {
       const canvas = document.getElementById('emberCanvas');
       const ctx = canvas.getContext('2d');
@@ -1128,13 +1937,12 @@
       }
 
       resizeCanvas();
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push(createParticle(true));
-      }
+      for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle(true));
       window.addEventListener('resize', resizeCanvas);
 
       function renderParticles() {
         ctx.clearRect(0, 0, width, height);
+        const pal = CHAKRA_PALETTES[currentChakra] || CHAKRA_PALETTES.konoha;
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.phase += 0.018;
@@ -1152,15 +1960,15 @@
           if (p.isLeaf) {
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
-            ctx.fillStyle = '#f59e0b';
+            ctx.fillStyle = pal.leaf;
             ctx.beginPath();
             ctx.ellipse(0, 0, p.r, p.r * 0.45, 0, 0, Math.PI * 2);
             ctx.fill();
           } else {
             const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
-            grad.addColorStop(0, '#fef08a');
-            grad.addColorStop(0.4, 'rgba(249, 115, 22, 0.85)');
-            grad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            grad.addColorStop(0, pal.core);
+            grad.addColorStop(0.4, pal.mid);
+            grad.addColorStop(1, pal.edge);
             ctx.fillStyle = grad;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
@@ -1170,87 +1978,179 @@
         }
         requestAnimationFrame(renderParticles);
       }
-
       requestAnimationFrame(renderParticles);
     }
 
-    /* 5. Toast + Phone Auto-Copy with Checkmark Feedback */
-    const toastEl = document.getElementById('toast');
-    const toastText = document.getElementById('toastText');
-    let toastTimer;
-    function showToast(message) {
-      toastText.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
-    }
-
-    async function copyText(text, successMsg) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(successMsg);
-      } catch (_) {
-        const input = document.createElement('input');
-        input.value = text;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
-        showToast(successMsg);
+    /* 12. Mini-Playlist Naruto BGM (STRICTLY plays ONLY when clicking Play button) */
+    const PLAYLIST = [
+      { title: 'Departure to the Front Lines', short: 'Front Lines', type: 'mp3' },
+      {
+        title: 'Konoha Peace (Flute)',
+        short: 'Konoha Flute',
+        type: 'synth',
+        notes: [
+          { f: 587.33, d: 0.9, k: 293.66 }, { f: 659.25, d: 0.45, k: 440.00 },
+          { f: 698.46, d: 0.9, k: 349.23 }, { f: 659.25, d: 0.45, k: 440.00 },
+          { f: 587.33, d: 0.9, k: 293.66 }, { f: 523.25, d: 0.9, k: 261.63 },
+          { f: 440.00, d: 1.35, k: 220.00 }, { f: 0, d: 0.45, k: 329.63 }
+        ]
+      },
+      {
+        title: 'Sharingan Night (Koto)',
+        short: 'Sharingan',
+        type: 'synth',
+        notes: [
+          { f: 440.00, d: 0.85, k: 220.00 }, { f: 466.16, d: 0.45, k: 293.66 },
+          { f: 587.33, d: 0.9, k: 293.66 }, { f: 523.25, d: 0.45, k: 261.63 },
+          { f: 440.00, d: 0.85, k: 220.00 }, { f: 392.00, d: 0.85, k: 196.00 },
+          { f: 349.23, d: 1.3, k: 174.61 }, { f: 0, d: 0.45, k: 220.00 }
+        ]
       }
-    }
+    ];
 
-    const phoneCardBtn = document.getElementById('phoneCardBtn');
-    let copyIconTimer;
-    function handleCopyPhone(e) {
-      if (e) e.preventDefault();
-      copyText('0962128979', 'Đã sao chép SĐT: 0962 128 979');
-      phoneCardBtn.classList.add('copied');
-      clearTimeout(copyIconTimer);
-      copyIconTimer = setTimeout(() => phoneCardBtn.classList.remove('copied'), 1600);
-    }
-
-    phoneCardBtn.addEventListener('click', handleCopyPhone);
-    document.getElementById('navPhoneLink').addEventListener('click', handleCopyPhone);
-
-    /* 6. Background Music — STRICTLY plays ONLY when clicking top-right Play button */
     const musicBtn = document.getElementById('musicBtn');
     const musicLabel = document.getElementById('musicLabel');
+    const musicProgressFill = document.getElementById('musicProgressFill');
     const volumeSlider = document.getElementById('volumeSlider');
     const bgmAudio = document.getElementById('bgmAudio');
+
+    let trackIdx = 0;
     let isPlaying = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let synthTimer = null;
+    let synthStep = 0;
 
     function getTargetVolume() {
       return Math.max(0, Math.min(0.6, Number(volumeSlider.value) / 100));
     }
 
     function updateMusicUI() {
+      const track = PLAYLIST[trackIdx];
       musicBtn.classList.toggle('playing', isPlaying);
       musicBtn.setAttribute('aria-pressed', String(isPlaying));
-      musicLabel.textContent = isPlaying ? 'Đang phát' : 'Phát nhạc';
+      musicLabel.textContent = isPlaying ? track.short : 'Phát nhạc';
+      if (!isPlaying) musicProgressFill.style.width = '0%';
     }
 
-    musicBtn.addEventListener('click', async () => {
-      if (isPlaying) {
-        bgmAudio.pause();
-        isPlaying = false;
-        updateMusicUI();
-        showToast('Đã tạm dừng nhạc nền');
-      } else {
+    function stopAllAudio() {
+      bgmAudio.pause();
+      clearTimeout(synthTimer);
+      isPlaying = false;
+    }
+
+    function initSynth() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = getTargetVolume();
+        masterGain.connect(audioCtx.destination);
+      }
+      return audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
+    }
+
+    function playSynthStep(notes) {
+      if (!isPlaying || PLAYLIST[trackIdx].type !== 'synth') return;
+      const idx = synthStep % notes.length;
+      const n = notes[idx];
+      synthStep++;
+      musicProgressFill.style.width = (((idx + 1) / notes.length) * 100).toFixed(0) + '%';
+
+      const now = audioCtx.currentTime;
+      if (n.f) {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(n.f, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1500, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.30, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.d + 0.22);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + n.d + 0.28);
+      }
+      if (n.k) {
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(n.k, now);
+        gain2.gain.setValueAtTime(0.0001, now);
+        gain2.gain.exponentialRampToValueAtTime(0.20, now + 0.02);
+        gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+        osc2.connect(gain2);
+        gain2.connect(masterGain);
+        osc2.start(now);
+        osc2.stop(now + 1.05);
+      }
+      synthTimer = setTimeout(() => playSynthStep(notes), n.d * 1000);
+    }
+
+    async function playCurrentTrack() {
+      stopAllAudio();
+      const track = PLAYLIST[trackIdx];
+      if (track.type === 'mp3') {
         try {
           bgmAudio.volume = getTargetVolume();
           await bgmAudio.play();
           isPlaying = true;
           updateMusicUI();
-          showToast('Đang phát: Departure to the Front Lines');
+          showToast('Đang phát: ' + track.title);
         } catch (_) {
           showToast('Không thể phát nhạc lúc này, thử bấm lại nhé');
         }
+      } else {
+        try {
+          await initSynth();
+          masterGain.gain.setTargetAtTime(getTargetVolume(), audioCtx.currentTime, 0.1);
+          synthStep = 0;
+          isPlaying = true;
+          updateMusicUI();
+          playSynthStep(track.notes);
+          showToast('Đang phát: ' + track.title);
+        } catch (_) {}
+      }
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopAllAudio();
+        updateMusicUI();
+        showToast('Đã tạm dừng nhạc nền');
+      } else {
+        playCurrentTrack();
+      }
+    });
+
+    function switchTrack(delta) {
+      trackIdx = (trackIdx + delta + PLAYLIST.length) % PLAYLIST.length;
+      if (isPlaying) {
+        playCurrentTrack();
+      } else {
+        showToast('Đã chọn bài: ' + PLAYLIST[trackIdx].title + ' (Bấm Phát nhạc để nghe)');
+      }
+    }
+
+    document.getElementById('prevTrackBtn').addEventListener('click', () => switchTrack(-1));
+    document.getElementById('nextTrackBtn').addEventListener('click', () => switchTrack(1));
+
+    bgmAudio.addEventListener('timeupdate', () => {
+      if (isPlaying && PLAYLIST[trackIdx].type === 'mp3' && bgmAudio.duration) {
+        musicProgressFill.style.width = ((bgmAudio.currentTime / bgmAudio.duration) * 100).toFixed(1) + '%';
       }
     });
 
     volumeSlider.addEventListener('input', () => {
-      bgmAudio.volume = getTargetVolume();
+      const vol = getTargetVolume();
+      bgmAudio.volume = vol;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.08);
+      }
     });
   </script>
 </body>
