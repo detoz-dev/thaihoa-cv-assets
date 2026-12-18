@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g)'/%3E%3Cpath d='M52 52c0-5 4-9 9-9 7 0 12 6 12 13 0 10-9 18-19 18-14 0-24-11-24-25 0-16 13-29 30-29 8 0 15 3 20 7M30 70L18 82' fill='none' stroke='%23160c04' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
        Chakra Theme Tokens (Konoha / Sharingan / Rasengan)
@@ -20,7 +20,6 @@
       --accent-300: #f7d377;
       --accent-500: #f59e0b;
       --accent-600: #ea580c;
-      --accent-deep: #b45309;
       --accent-rgb: 245, 158, 11;
       --accent-bright-rgb: 249, 115, 22;
       --accent-light-rgb: 254, 240, 138;
@@ -44,7 +43,6 @@
       --accent-300: #fda4af;
       --accent-500: #ef4444;
       --accent-600: #b91c1c;
-      --accent-deep: #7f1d1d;
       --accent-rgb: 239, 68, 68;
       --accent-bright-rgb: 220, 38, 38;
       --accent-light-rgb: 254, 202, 202;
@@ -66,7 +64,6 @@
       --accent-300: #7dd3fc;
       --accent-500: #0ea5e9;
       --accent-600: #0284c7;
-      --accent-deep: #0369a1;
       --accent-rgb: 14, 165, 233;
       --accent-bright-rgb: 56, 189, 248;
       --accent-light-rgb: 186, 230, 253;
@@ -283,14 +280,8 @@
       transition: transform 0.4s var(--ease-spring), background 0.4s ease;
     }
 
-    .brand:hover .brand-mark {
-      transform: rotate(24deg) scale(1.08);
-    }
-
-    .brand:active .brand-mark {
-      transform: scale(0.92);
-    }
-
+    .brand:hover .brand-mark { transform: rotate(24deg) scale(1.08); }
+    .brand:active .brand-mark { transform: scale(0.92); }
     .brand-mark svg { width: 15px; height: 15px; }
 
     .brand-text {
@@ -306,19 +297,15 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       list-style: none;
     }
 
-    .nav-links a,
-    .nav-links button {
+    .nav-links a {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: none;
-      background: transparent;
       color: var(--accent-100);
       text-decoration: none;
       font-size: 0.76rem;
@@ -330,8 +317,7 @@
       transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
     }
 
-    .nav-links a:hover,
-    .nav-links button:hover {
+    .nav-links a:hover {
       background: rgba(var(--accent-rgb), 0.16);
       color: #ffffff;
       opacity: 1;
@@ -369,13 +355,6 @@
 
     .track-step-btn:active { transform: scale(0.92); }
     .track-step-btn svg { width: 14px; height: 14px; }
-
-    .music-pill-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-    }
 
     .music-pill {
       position: relative;
@@ -436,14 +415,13 @@
     }
 
     .track-meta-text {
-      max-width: 136px;
+      max-width: 140px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       text-transform: uppercase;
     }
 
-    /* Mini progress bar inside music pill */
     .music-progress {
       position: absolute;
       left: 12px;
@@ -459,7 +437,7 @@
     .music-progress-fill {
       width: 0%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border-radius: 999px;
       transition: width 0.25s linear;
     }
@@ -510,9 +488,7 @@
       text-align: center;
     }
 
-    /* ============================================================
-       Chakra Mode Switcher Pills
-       ============================================================ */
+    /* Chakra Mode Switcher Pills */
     .chakra-switcher {
       display: inline-flex;
       align-items: center;
@@ -545,10 +521,7 @@
       transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-out-expo);
     }
 
-    .chakra-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
-    }
+    .chakra-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
 
     .chakra-btn.active {
       background: rgba(var(--accent-rgb), 0.22);
@@ -557,11 +530,7 @@
       box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.28);
     }
 
-    .chakra-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
+    .chakra-dot { width: 8px; height: 8px; border-radius: 50%; }
     .dot-konoha { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
     .dot-sharingan { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
     .dot-rasengan { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
@@ -619,11 +588,8 @@
       pointer-events: none;
     }
 
-    @keyframes orbit-spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
 
-    /* Kamui Spatial Vortex Ring (activated on clicking Obito avatar) */
     .kamui-vortex {
       position: absolute;
       inset: -26px;
@@ -633,7 +599,7 @@
       z-index: 4;
       background: repeating-conic-gradient(
         from 0deg,
-        rgba(var(--accent-rgb), 0.55) 0deg 14deg,
+        rgba(var(--accent-rgb), 0.58) 0deg 14deg,
         transparent 14deg 36deg
       );
       mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 74%);
@@ -641,22 +607,22 @@
     }
 
     .avatar-stage.kamui-active .kamui-vortex {
-      animation: kamui-warp 0.85s var(--ease-out-expo) forwards;
+      animation: kamui-warp 0.95s var(--ease-out-expo) forwards;
     }
 
     .avatar-stage.kamui-active .solar-halo {
-      animation: kamui-pull 0.75s var(--ease-out-expo);
+      animation: kamui-pull 0.82s var(--ease-out-expo);
     }
 
     @keyframes kamui-warp {
-      0% { opacity: 0; transform: scale(1.35) rotate(0deg); }
-      35% { opacity: 0.95; transform: scale(1.0) rotate(160deg); }
-      100% { opacity: 0; transform: scale(0.75) rotate(360deg); }
+      0% { opacity: 0; transform: scale(1.38) rotate(0deg); }
+      32% { opacity: 0.96; transform: scale(1.0) rotate(165deg); }
+      100% { opacity: 0; transform: scale(0.74) rotate(360deg); }
     }
 
     @keyframes kamui-pull {
       0% { transform: scale(1); }
-      35% { transform: scale(0.92) rotate(-6deg); }
+      35% { transform: scale(0.91) rotate(-7deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
 
@@ -703,7 +669,7 @@
       z-index: 5;
       padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(12, 8, 7, 0.86);
+      background: rgba(12, 8, 7, 0.88);
       border: 1px solid var(--glass-border-hover);
       color: var(--accent-100);
       font-size: 0.66rem;
@@ -745,21 +711,12 @@
       100% { background-position: 220% center; }
     }
 
-    /* Shinobi Profile Trigger + Status Row */
-    .hero-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 2px;
-    }
-
+    /* Status Pill */
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       background: var(--glass-surface);
       backdrop-filter: blur(14px);
@@ -768,6 +725,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--accent-100);
+      margin-top: 2px;
     }
 
     .status-pulse {
@@ -783,34 +741,6 @@
       70% { box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0); }
       100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
     }
-
-    .shinobi-open-btn {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border-hover);
-      background: rgba(var(--accent-rgb), 0.16);
-      backdrop-filter: blur(14px);
-      color: #ffffff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease-out-expo), background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .shinobi-open-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(var(--accent-rgb), 0.28);
-      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.30);
-    }
-
-    .shinobi-open-btn:active { transform: scale(0.95); }
-    .shinobi-open-btn svg { width: 14px; height: 14px; }
 
     /* ============================================================
        4 Interactive 3D Tilt + Spotlight Glass Contact Cards
@@ -974,15 +904,15 @@
     }
 
     /* ============================================================
-       Interactive Naruto / Obito Quote Box
+       Interactive Japanese / Naruto Quote Box
        ============================================================ */
     .quote-box {
       position: relative;
       overflow: hidden;
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       margin-top: 20px;
-      padding: 13px 20px;
+      padding: 14px 20px;
       border-radius: 18px;
       background: var(--glass-surface);
       backdrop-filter: blur(16px);
@@ -1015,20 +945,20 @@
     }
 
     .quote-text {
-      font-size: 0.85rem;
-      font-weight: 500;
-      font-style: italic;
-      line-height: 1.5;
+      font-family: "Noto Serif JP", "Be Vietnam Pro", serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.55;
       color: var(--text-primary);
     }
 
-    .quote-author {
+    .quote-sub {
       margin-top: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.76rem;
+      font-weight: 500;
       color: var(--accent-300);
+      letter-spacing: 0.03em;
     }
 
     .quote-refresh {
@@ -1051,196 +981,6 @@
     }
 
     .quote-refresh svg { width: 15px; height: 15px; }
-
-    /* ============================================================
-       Shinobi Profile Card Modal (Bingo Book / Ninja ID)
-       ============================================================ */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(4, 3, 4, 0.76);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .shinobi-modal {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 26px;
-      background: rgba(16, 11, 10, 0.92);
-      border: 1px solid var(--glass-border-hover);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(var(--accent-rgb), 0.24);
-      padding: 26px 24px 24px;
-      transform: translateY(20px) scale(0.96);
-      transition: transform 0.38s var(--ease-out-expo);
-      overflow: hidden;
-    }
-
-    .modal-backdrop.open .shinobi-modal {
-      transform: translateY(0) scale(1);
-    }
-
-    .shinobi-modal::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: var(--pill-gradient);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--glass-border);
-      margin-bottom: 18px;
-    }
-
-    .modal-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .modal-crest {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--pill-gradient);
-      color: var(--accent-contrast);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-crest svg { width: 19px; height: 19px; }
-
-    .modal-kicker {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-300);
-    }
-
-    .modal-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease-out-expo);
-    }
-
-    .modal-close:hover {
-      background: rgba(var(--accent-rgb), 0.22);
-      color: #ffffff;
-      transform: rotate(90deg);
-    }
-
-    .modal-close svg { width: 17px; height: 17px; }
-
-    .shinobi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .shinobi-stat {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: left;
-    }
-
-    .shinobi-stat.full {
-      grid-column: 1 / -1;
-    }
-
-    .stat-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      color: var(--accent-300);
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.45;
-    }
-
-    .chakra-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .chakra-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(var(--accent-rgb), 0.16);
-      border: 1px solid var(--glass-border);
-      color: var(--accent-100);
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .modal-footer {
-      margin-top: 18px;
-      display: flex;
-      gap: 10px;
-    }
-
-    .modal-cta {
-      flex: 1;
-      min-height: 42px;
-      border-radius: 12px;
-      border: none;
-      background: var(--pill-gradient);
-      color: var(--accent-contrast);
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease-out-expo), filter 0.2s ease;
-    }
-
-    .modal-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .modal-cta:active { transform: scale(0.97); }
 
     /* ============================================================
        Ripple, Reveal, Toast & Footer
@@ -1338,12 +1078,12 @@
       .topbar-wrap { padding: 12px 12px 0; }
       .topbar { padding: 8px 10px 8px 12px; gap: 8px; }
       .vol-wrap { display: none; }
-      .track-meta-text { max-width: 86px; }
+      .track-meta-text { max-width: 88px; }
       .stage { padding: 14px 14px 28px; }
       .chakra-btn { padding: 6px 10px; font-size: 0.70rem; }
       .hero-title { letter-spacing: 0.04em; text-indent: 0.04em; }
       .action-dock { grid-template-columns: 1fr; gap: 11px; margin-top: 20px; }
-      .shinobi-grid { grid-template-columns: 1fr; }
+      .quote-text { font-size: 0.88rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1374,7 +1114,6 @@
         </radialGradient>
       </defs>
       <circle cx="100" cy="100" r="92" fill="url(#eyeRed)" stroke="#111" stroke-width="8" />
-      <!-- Obito / Kakashi 3-blade Kamui Mangekyo pattern -->
       <path d="M100 100 C100 54 134 26 168 42 C136 56 126 78 124 100 Z" fill="#090406" />
       <path d="M100 100 C138 124 148 164 116 184 C120 152 108 130 88 118 Z" fill="#090406" />
       <path d="M100 100 C62 124 22 106 24 72 C52 90 76 92 94 82 Z" fill="#090406" />
@@ -1409,7 +1148,6 @@
         <li><a href="#copy-phone" id="navPhoneLink">Điện thoại</a></li>
         <li><a href="https://www.facebook.com/detozvn" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="https://www.instagram.com/thoa.vn/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        <li><button type="button" id="navProfileBtn">Hồ sơ</button></li>
       </ul>
 
       <!-- Top-right Mini-Playlist Music Controls (ONLY plays when clicked!) -->
@@ -1421,24 +1159,22 @@
           </svg>
         </button>
 
-        <div class="music-pill-wrap">
-          <button type="button" class="music-pill interactive" id="musicBtn" aria-label="Phát hoặc tạm dừng nhạc nền Naruto" aria-pressed="false">
-            <svg class="music-icon-svg icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="6 4 20 12 6 20 6 4"></polygon>
-            </svg>
-            <svg class="music-icon-svg icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-            </svg>
-            <span class="eq-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </span>
-            <span class="track-meta-text" id="musicLabel">Phát nhạc</span>
-            <span class="music-progress" aria-hidden="true">
-              <span class="music-progress-fill" id="musicProgressFill"></span>
-            </span>
-          </button>
-        </div>
+        <button type="button" class="music-pill interactive" id="musicBtn" aria-label="Phát hoặc tạm dừng nhạc nền Naruto" aria-pressed="false">
+          <svg class="music-icon-svg icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg class="music-icon-svg icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="track-meta-text" id="musicLabel">Phát nhạc</span>
+          <span class="music-progress" aria-hidden="true">
+            <span class="music-progress-fill" id="musicProgressFill"></span>
+          </span>
+        </button>
 
         <button type="button" class="track-step-btn interactive" id="nextTrackBtn" aria-label="Bài tiếp theo" title="Bài tiếp theo">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1485,7 +1221,7 @@
         </button>
       </div>
 
-      <!-- Orbital Chakra Halo + Obito Video Avatar (Click to trigger Kamui!) -->
+      <!-- Orbital Chakra Halo + Obito Video Avatar (Click to trigger Kamui + SFX!) -->
       <button type="button" class="avatar-stage reveal d-2" id="avatarStageBtn" aria-label="Avatar động Obito — bấm để kích hoạt Kamui">
         <span class="chakra-corona" aria-hidden="true"></span>
         <span class="chakra-orbit" aria-hidden="true"></span>
@@ -1510,20 +1246,9 @@
 
       <h1 class="hero-title reveal d-3">NGUYỄN THÁI HÒA</h1>
 
-      <div class="hero-meta-row reveal d-3">
-        <div class="status-pill">
-          <span class="status-pulse" aria-hidden="true"></span>
-          <span>Làng Lá · Sẵn sàng kết nối</span>
-        </div>
-        <button type="button" class="shinobi-open-btn interactive" id="openProfileBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-          </svg>
-          <span>Hồ sơ Nhẫn giả</span>
-        </button>
+      <div class="status-pill reveal d-3">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>Làng Lá · Sẵn sàng kết nối</span>
       </div>
 
       <!-- 4 Interactive 3D Tilt + Spotlight Glass Cards -->
@@ -1606,11 +1331,11 @@
         </a>
       </nav>
 
-      <!-- Interactive Naruto / Obito Quote Box -->
-      <button type="button" class="quote-box interactive reveal d-5" id="quoteBox" aria-label="Bấm để đổi câu trích dẫn Naruto">
+      <!-- Interactive Quote Box (Default: User's Japanese Quote) -->
+      <button type="button" class="quote-box interactive reveal d-5" id="quoteBox" aria-label="Bấm để đổi câu trích dẫn">
         <div class="quote-content" id="quoteContent">
-          <p class="quote-text" id="quoteText">“Trong thế giới Nhẫn giả, những kẻ phá vỡ luật lệ bị coi là rác rưởi — nhưng những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”</p>
-          <p class="quote-author" id="quoteAuthor">— Obito Uchiha</p>
+          <p class="quote-text" id="quoteText">「我慢は必要だ、目的を達成するために」</p>
+          <p class="quote-sub" id="quoteSub">Kiên nhẫn là điều cần thiết để đạt được mục tiêu</p>
         </div>
         <span class="quote-refresh" aria-hidden="true" title="Đổi câu trích dẫn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1624,70 +1349,9 @@
 
   <footer class="footer reveal d-6">© 2026 Nguyễn Thái Hòa · Konoha Profile</footer>
 
-  <!-- Shinobi Profile Card Modal (Bingo Book / Ninja ID) -->
-  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="shinobi-modal">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <div class="modal-crest" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M52 52c0-6 5-10 10-10 8 0 14 7 14 15 0 12-10 21-22 21-16 0-28-13-28-29 0-19 15-34 35-34 9 0 17 3 23 8" />
-              <path d="M26 74L14 86" />
-            </svg>
-          </div>
-          <div>
-            <div class="modal-kicker">Konohagakure · Shinobi ID</div>
-            <h2 class="modal-title" id="modalTitle">Hồ Sơ Nhẫn Giả</h2>
-          </div>
-        </div>
-        <button type="button" class="modal-close" id="closeProfileBtn" aria-label="Đóng hồ sơ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="shinobi-grid">
-        <div class="shinobi-stat">
-          <div class="stat-label">Họ và tên</div>
-          <div class="stat-value">Nguyễn Thái Hòa</div>
-        </div>
-        <div class="shinobi-stat">
-          <div class="stat-label">Xuất thân</div>
-          <div class="stat-value">Làng Lá (Konoha)</div>
-        </div>
-        <div class="shinobi-stat">
-          <div class="stat-label">Cấp bậc</div>
-          <div class="stat-value">Jonin · Konoha</div>
-        </div>
-        <div class="shinobi-stat">
-          <div class="stat-label">Liên hệ nhanh</div>
-          <div class="stat-value">0962 128 979</div>
-        </div>
-        <div class="shinobi-stat full">
-          <div class="stat-label">Hệ Chakra &amp; Nhẫn thuật</div>
-          <div class="chakra-tags">
-            <span class="chakra-tag">Hỏa Độn</span>
-            <span class="chakra-tag">Phong Độn</span>
-            <span class="chakra-tag">Kamui</span>
-            <span class="chakra-tag">Sharingan</span>
-          </div>
-        </div>
-        <div class="shinobi-stat full">
-          <div class="stat-label">Sở thích &amp; Nhẫn đạo</div>
-          <div class="stat-value">Anime Naruto, công nghệ, âm nhạc &amp; kết nối những người bạn đồng hành.</div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="modal-cta interactive" id="modalCopyPhoneBtn">Sao chép SĐT · 0962 128 979</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Naruto OST Audio Element (ONLY plays when clicking top-right Play button) -->
-  <audio id="bgmAudio" src="./naruto-bgm.mp3" loop preload="metadata"></audio>
+  <!-- Audio Elements (BGM ONLY plays when clicking top-right Play button; Kamui SFX plays on Avatar click) -->
+  <audio id="bgmAudio" preload="metadata"></audio>
+  <audio id="kamuiAudio" src="./kamui-sfx.mp3" preload="auto"></audio>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span class="toast-dot" aria-hidden="true"></span>
@@ -1759,25 +1423,36 @@
       btn.addEventListener('click', () => setChakraMode(btn.dataset.mode, true));
     });
 
-    /* 5. Kamui Vortex + Obito Quote on Avatar Click */
+    /* 5. Kamui Vortex + Real Kamui Sound Effect on Obito Avatar Click */
     const avatarStageBtn = document.getElementById('avatarStageBtn');
+    const kamuiAudio = document.getElementById('kamuiAudio');
     const kamuiLines = [
-      'Kamui! — Không gian đã bị bẻ cong quanh Obito.',
+      'Kamui! — 我慢は必要だ、目的を達成するために',
       'Kamui! — “Những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”',
-      'Kamui! — “Khi một người học cách yêu thương, họ phải chấp nhận nỗi đau.”',
-      'Kamui! — “Ta là người sẽ mở ra con đường của riêng mình.”'
+      'Kamui! — Không gian đã bị bẻ cong quanh Obito.',
+      'Kamui! — “Ta sẽ tự mở ra con đường của riêng mình.”'
     ];
     let kamuiIdx = 0;
+
+    function playKamuiSfx() {
+      if (!kamuiAudio) return;
+      try {
+        kamuiAudio.currentTime = 0;
+        kamuiAudio.volume = 0.35;
+        kamuiAudio.play().catch(() => {});
+      } catch (_) {}
+    }
 
     avatarStageBtn.addEventListener('click', () => {
       avatarStageBtn.classList.remove('kamui-active');
       void avatarStageBtn.offsetWidth;
       avatarStageBtn.classList.add('kamui-active');
+      playKamuiSfx();
       showToast(kamuiLines[kamuiIdx % kamuiLines.length]);
       kamuiIdx++;
     });
 
-    /* 6. Easter Egg: Click Konoha Brand 3x within 1.5s -> Mangekyo Sharingan Awakening */
+    /* 6. Easter Egg: Click Konoha Brand 3x within 1.4s -> Mangekyo Sharingan Awakening */
     const konohaBrand = document.getElementById('konohaBrand');
     const sharinganOverlay = document.getElementById('sharinganOverlay');
     let brandClicks = 0;
@@ -1789,6 +1464,7 @@
       if (brandClicks >= 3) {
         brandClicks = 0;
         setChakraMode('sharingan', false);
+        playKamuiSfx();
         sharinganOverlay.classList.add('active');
         showToast('Mangekyō Sharingan đã thức tỉnh!');
         setTimeout(() => sharinganOverlay.classList.remove('active'), 1350);
@@ -1797,52 +1473,30 @@
       }
     });
 
-    /* 7. Shinobi Profile Card Modal */
-    const profileModal = document.getElementById('profileModal');
-    function openProfileModal() {
-      profileModal.classList.add('open');
-      profileModal.setAttribute('aria-hidden', 'false');
-    }
-    function closeProfileModal() {
-      profileModal.classList.remove('open');
-      profileModal.setAttribute('aria-hidden', 'true');
-    }
-
-    document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
-    document.getElementById('navProfileBtn').addEventListener('click', openProfileModal);
-    document.getElementById('closeProfileBtn').addEventListener('click', closeProfileModal);
-    profileModal.addEventListener('click', (e) => {
-      if (e.target === profileModal) closeProfileModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && profileModal.classList.contains('open')) closeProfileModal();
-    });
-
-    /* 8. Interactive Quote Box */
+    /* 7. Interactive Quote Box (Starts with user's exact Japanese quote) */
     const QUOTES = [
-      { text: '“Trong thế giới Nhẫn giả, những kẻ phá vỡ luật lệ bị coi là rác rưởi — nhưng những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”', author: '— Obito Uchiha' },
-      { text: '“Tôi không bao giờ nuốt lời — đó chính là Nhẫn đạo của tôi!”', author: '— Naruto Uzumaki' },
-      { text: '“Nơi nào có người nghĩ về bạn, nơi đó chính là nhà.”', author: '— Jiraiya' },
-      { text: '“Làm việc chăm chỉ là vô nghĩa với những kẻ không tin vào chính bản thân mình.”', author: '— Naruto Uzumaki' },
-      { text: '“Sức mạnh thực sự không nằm ở việc chưa từng gục ngã, mà là luôn đứng dậy sau mỗi lần vấp ngã.”', author: '— Kakashi Hatake' },
-      { text: '“Đừng đánh giá ai qua vẻ bề ngoài hay định kiến, hãy nhìn vào con đường họ chọn bước đi.”', author: '— Itachi Uchiha' }
+      { text: '「我慢は必要だ、目的を達成するために」', sub: 'Kiên nhẫn là điều cần thiết để đạt được mục tiêu' },
+      { text: '“Trong thế giới Nhẫn giả, những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”', sub: '— Obito Uchiha' },
+      { text: '“Tôi không bao giờ nuốt lời — đó chính là Nhẫn đạo của tôi!”', sub: '— Naruto Uzumaki' },
+      { text: '“Nơi nào có người nghĩ về bạn, nơi đó chính là nhà.”', sub: '— Jiraiya' },
+      { text: '“Sức mạnh thực sự nằm ở việc luôn đứng dậy sau mỗi lần vấp ngã.”', sub: '— Kakashi Hatake' }
     ];
     let quoteIdx = 0;
     const quoteContent = document.getElementById('quoteContent');
     const quoteTextEl = document.getElementById('quoteText');
-    const quoteAuthorEl = document.getElementById('quoteAuthor');
+    const quoteSubEl = document.getElementById('quoteSub');
 
     document.getElementById('quoteBox').addEventListener('click', () => {
       quoteIdx = (quoteIdx + 1) % QUOTES.length;
       quoteContent.classList.add('switching');
       setTimeout(() => {
         quoteTextEl.textContent = QUOTES[quoteIdx].text;
-        quoteAuthorEl.textContent = QUOTES[quoteIdx].author;
+        quoteSubEl.textContent = QUOTES[quoteIdx].sub;
         quoteContent.classList.remove('switching');
       }, 210);
     });
 
-    /* 9. Phone Auto-Copy with Checkmark Feedback */
+    /* 8. Phone Auto-Copy with Checkmark Feedback */
     async function copyText(text, successMsg) {
       try {
         await navigator.clipboard.writeText(text);
@@ -1870,9 +1524,8 @@
 
     phoneCardBtn.addEventListener('click', handleCopyPhone);
     document.getElementById('navPhoneLink').addEventListener('click', handleCopyPhone);
-    document.getElementById('modalCopyPhoneBtn').addEventListener('click', handleCopyPhone);
 
-    /* 10. 3D Magnetic Tilt + Spotlight Tracking + Parallax */
+    /* 9. 3D Magnetic Tilt + Spotlight Tracking + Parallax */
     if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
@@ -1906,7 +1559,7 @@
       document.addEventListener('mouseleave', () => cursorGlow.classList.remove('active'));
     }
 
-    /* 11. Floating Chakra Embers & Leaves Canvas (Adapts to Chakra Mode) */
+    /* 10. Floating Chakra Embers & Leaves Canvas (Adapts to Chakra Mode) */
     if (!reducedMotion) {
       const canvas = document.getElementById('emberCanvas');
       const ctx = canvas.getContext('2d');
@@ -1981,31 +1634,11 @@
       requestAnimationFrame(renderParticles);
     }
 
-    /* 12. Mini-Playlist Naruto BGM (STRICTLY plays ONLY when clicking Play button) */
+    /* 11. 3-Track Real Naruto OST Playlist (STRICTLY plays ONLY when clicking Play button) */
     const PLAYLIST = [
-      { title: 'Departure to the Front Lines', short: 'Front Lines', type: 'mp3' },
-      {
-        title: 'Konoha Peace (Flute)',
-        short: 'Konoha Flute',
-        type: 'synth',
-        notes: [
-          { f: 587.33, d: 0.9, k: 293.66 }, { f: 659.25, d: 0.45, k: 440.00 },
-          { f: 698.46, d: 0.9, k: 349.23 }, { f: 659.25, d: 0.45, k: 440.00 },
-          { f: 587.33, d: 0.9, k: 293.66 }, { f: 523.25, d: 0.9, k: 261.63 },
-          { f: 440.00, d: 1.35, k: 220.00 }, { f: 0, d: 0.45, k: 329.63 }
-        ]
-      },
-      {
-        title: 'Sharingan Night (Koto)',
-        short: 'Sharingan',
-        type: 'synth',
-        notes: [
-          { f: 440.00, d: 0.85, k: 220.00 }, { f: 466.16, d: 0.45, k: 293.66 },
-          { f: 587.33, d: 0.9, k: 293.66 }, { f: 523.25, d: 0.45, k: 261.63 },
-          { f: 440.00, d: 0.85, k: 220.00 }, { f: 392.00, d: 0.85, k: 196.00 },
-          { f: 349.23, d: 1.3, k: 174.61 }, { f: 0, d: 0.45, k: 220.00 }
-        ]
-      }
+      { title: 'Departure to the Front Lines', short: 'Front Lines', src: './naruto-bgm.mp3', fallback: './naruto-bgm.mp3' },
+      { title: 'Heaven Shaking Event', short: 'Heaven Shaking', src: './heaven-shaking-event.mp3', fallback: './heaven-shaking-event.mp3' },
+      { title: 'Reverse Situation', short: 'Reverse Situation', src: './reverse-situation.mp3', fallback: './reverse-situation.mp3' }
     ];
 
     const musicBtn = document.getElementById('musicBtn');
@@ -2016,10 +1649,7 @@
 
     let trackIdx = 0;
     let isPlaying = false;
-    let audioCtx = null;
-    let masterGain = null;
-    let synthTimer = null;
-    let synthStep = 0;
+    let usedFallback = false;
 
     function getTargetVolume() {
       return Math.max(0, Math.min(0.6, Number(volumeSlider.value) / 100));
@@ -2033,93 +1663,46 @@
       if (!isPlaying) musicProgressFill.style.width = '0%';
     }
 
-    function stopAllAudio() {
-      bgmAudio.pause();
-      clearTimeout(synthTimer);
-      isPlaying = false;
+    function loadTrack(idx) {
+      usedFallback = false;
+      bgmAudio.src = PLAYLIST[idx].src;
+      bgmAudio.load();
     }
 
-    function initSynth() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new Ctx();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = getTargetVolume();
-        masterGain.connect(audioCtx.destination);
-      }
-      return audioCtx.state === 'suspended' ? audioCtx.resume() : Promise.resolve();
-    }
+    loadTrack(0);
 
-    function playSynthStep(notes) {
-      if (!isPlaying || PLAYLIST[trackIdx].type !== 'synth') return;
-      const idx = synthStep % notes.length;
-      const n = notes[idx];
-      synthStep++;
-      musicProgressFill.style.width = (((idx + 1) / notes.length) * 100).toFixed(0) + '%';
+    bgmAudio.addEventListener('error', () => {
+      const track = PLAYLIST[trackIdx];
+      if (!usedFallback && track.fallback && track.fallback !== track.src) {
+        usedFallback = true;
+        bgmAudio.src = track.fallback;
+        if (isPlaying) bgmAudio.play().catch(() => {});
+      }
+    });
 
-      const now = audioCtx.currentTime;
-      if (n.f) {
-        const osc = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(n.f, now);
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1500, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.30, now + 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + n.d + 0.22);
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + n.d + 0.28);
-      }
-      if (n.k) {
-        const osc2 = audioCtx.createOscillator();
-        const gain2 = audioCtx.createGain();
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(n.k, now);
-        gain2.gain.setValueAtTime(0.0001, now);
-        gain2.gain.exponentialRampToValueAtTime(0.20, now + 0.02);
-        gain2.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
-        osc2.connect(gain2);
-        gain2.connect(masterGain);
-        osc2.start(now);
-        osc2.stop(now + 1.05);
-      }
-      synthTimer = setTimeout(() => playSynthStep(notes), n.d * 1000);
-    }
+    bgmAudio.addEventListener('ended', () => {
+      trackIdx = (trackIdx + 1) % PLAYLIST.length;
+      loadTrack(trackIdx);
+      playCurrentTrack();
+    });
 
     async function playCurrentTrack() {
-      stopAllAudio();
       const track = PLAYLIST[trackIdx];
-      if (track.type === 'mp3') {
-        try {
-          bgmAudio.volume = getTargetVolume();
-          await bgmAudio.play();
-          isPlaying = true;
-          updateMusicUI();
-          showToast('Đang phát: ' + track.title);
-        } catch (_) {
-          showToast('Không thể phát nhạc lúc này, thử bấm lại nhé');
-        }
-      } else {
-        try {
-          await initSynth();
-          masterGain.gain.setTargetAtTime(getTargetVolume(), audioCtx.currentTime, 0.1);
-          synthStep = 0;
-          isPlaying = true;
-          updateMusicUI();
-          playSynthStep(track.notes);
-          showToast('Đang phát: ' + track.title);
-        } catch (_) {}
+      try {
+        bgmAudio.volume = getTargetVolume();
+        await bgmAudio.play();
+        isPlaying = true;
+        updateMusicUI();
+        showToast('Đang phát: ' + track.title);
+      } catch (_) {
+        showToast('Không thể phát nhạc lúc này, thử bấm lại nhé');
       }
     }
 
     musicBtn.addEventListener('click', () => {
       if (isPlaying) {
-        stopAllAudio();
+        bgmAudio.pause();
+        isPlaying = false;
         updateMusicUI();
         showToast('Đã tạm dừng nhạc nền');
       } else {
@@ -2129,6 +1712,8 @@
 
     function switchTrack(delta) {
       trackIdx = (trackIdx + delta + PLAYLIST.length) % PLAYLIST.length;
+      loadTrack(trackIdx);
+      musicProgressFill.style.width = '0%';
       if (isPlaying) {
         playCurrentTrack();
       } else {
@@ -2140,17 +1725,13 @@
     document.getElementById('nextTrackBtn').addEventListener('click', () => switchTrack(1));
 
     bgmAudio.addEventListener('timeupdate', () => {
-      if (isPlaying && PLAYLIST[trackIdx].type === 'mp3' && bgmAudio.duration) {
+      if (isPlaying && bgmAudio.duration) {
         musicProgressFill.style.width = ((bgmAudio.currentTime / bgmAudio.duration) * 100).toFixed(1) + '%';
       }
     });
 
     volumeSlider.addEventListener('input', () => {
-      const vol = getTargetVolume();
-      bgmAudio.volume = vol;
-      if (masterGain && audioCtx) {
-        masterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.08);
-      }
+      bgmAudio.volume = getTargetVolume();
     });
   </script>
 </body>
