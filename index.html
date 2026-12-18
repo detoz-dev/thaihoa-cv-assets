@@ -58,27 +58,6 @@
       --text-secondary: rgba(255, 228, 230, 0.82);
     }
 
-    [data-chakra="rasengan"] {
-      --bg-obsidian: #04080e;
-      --accent-100: #e0f2fe;
-      --accent-300: #7dd3fc;
-      --accent-500: #0ea5e9;
-      --accent-600: #0284c7;
-      --accent-rgb: 14, 165, 233;
-      --accent-bright-rgb: 56, 189, 248;
-      --accent-light-rgb: 186, 230, 253;
-      --accent-contrast: #031524;
-      --glass-surface: rgba(7, 14, 24, 0.62);
-      --glass-hover: rgba(11, 24, 42, 0.78);
-      --glass-border: rgba(125, 211, 252, 0.24);
-      --glass-border-hover: rgba(56, 189, 248, 0.82);
-      --title-gradient: linear-gradient(110deg, #0284c7 0%, #7dd3fc 28%, #f0f9ff 46%, #38bdf8 64%, #0369a1 100%);
-      --halo-gradient: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 48%, #1d4ed8 100%);
-      --pill-gradient: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%);
-      --text-primary: #f5fbff;
-      --text-secondary: rgba(224, 242, 254, 0.82);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -546,9 +525,6 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
-      cursor: pointer;
-      border: none;
-      background: transparent;
       border-radius: 50%;
     }
 
@@ -590,42 +566,6 @@
 
     @keyframes orbit-spin { to { transform: rotate(360deg); } }
 
-    .kamui-vortex {
-      position: absolute;
-      inset: -26px;
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 4;
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(var(--accent-rgb), 0.58) 0deg 14deg,
-        transparent 14deg 36deg
-      );
-      mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 74%);
-      -webkit-mask-image: radial-gradient(circle, transparent 42%, #000 58%, transparent 74%);
-    }
-
-    .avatar-stage.kamui-active .kamui-vortex {
-      animation: kamui-warp 0.95s var(--ease-out-expo) forwards;
-    }
-
-    .avatar-stage.kamui-active .solar-halo {
-      animation: kamui-pull 0.82s var(--ease-out-expo);
-    }
-
-    @keyframes kamui-warp {
-      0% { opacity: 0; transform: scale(1.38) rotate(0deg); }
-      32% { opacity: 0.96; transform: scale(1.0) rotate(165deg); }
-      100% { opacity: 0; transform: scale(0.74) rotate(360deg); }
-    }
-
-    @keyframes kamui-pull {
-      0% { transform: scale(1); }
-      35% { transform: scale(0.91) rotate(-7deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
     .solar-halo {
       position: relative;
       z-index: 2;
@@ -659,32 +599,6 @@
       object-fit: cover;
       object-position: center center;
       display: block;
-    }
-
-    .kamui-hint {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(12, 8, 7, 0.88);
-      border: 1px solid var(--glass-border-hover);
-      color: var(--accent-100);
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
-      pointer-events: none;
-    }
-
-    .avatar-stage:hover .kamui-hint {
-      opacity: 1;
-      transform: translateX(-50%) translateY(2px);
     }
 
     /* Metallic Shimmering Display Name */
@@ -1132,8 +1046,7 @@
   <!-- Floating Glass Topbar -->
   <div class="topbar-wrap reveal d-1">
     <header class="topbar">
-      <!-- Clicking 3x triggers Mangekyo Sharingan Easter Egg -->
-      <button type="button" class="brand" id="konohaBrand" aria-label="Nguyễn Thái Hòa — Logo Làng Lá" title="Bấm 3 lần để mở bí mật Nhẫn giả">
+      <a href="#" class="brand" aria-label="Nguyễn Thái Hòa — Logo Làng Lá">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
             <path d="M52 52c0-6 5-10 10-10 8 0 14 7 14 15 0 12-10 21-22 21-16 0-28-13-28-29 0-19 15-34 35-34 9 0 17 3 23 8" />
@@ -1141,7 +1054,7 @@
           </svg>
         </span>
         <span class="brand-text"><span class="brand-white">THÁI HÒA</span><span class="brand-accent">.CV</span></span>
-      </button>
+      </a>
 
       <ul class="nav-links">
         <li><a href="https://zalo.me/0962128979" target="_blank" rel="noopener noreferrer">Zalo</a></li>
@@ -1205,7 +1118,7 @@
   <!-- Hero Stage -->
   <main class="stage">
     <section class="hero-center">
-      <!-- Chakra Mode Switcher -->
+      <!-- Chakra Mode Switcher (Konoha / Sharingan) -->
       <div class="chakra-switcher reveal d-1" role="group" aria-label="Chọn chế độ Chakra">
         <button type="button" class="chakra-btn active" data-mode="konoha">
           <span class="chakra-dot dot-konoha" aria-hidden="true"></span>
@@ -1215,17 +1128,12 @@
           <span class="chakra-dot dot-sharingan" aria-hidden="true"></span>
           <span>Sharingan</span>
         </button>
-        <button type="button" class="chakra-btn" data-mode="rasengan">
-          <span class="chakra-dot dot-rasengan" aria-hidden="true"></span>
-          <span>Rasengan</span>
-        </button>
       </div>
 
-      <!-- Orbital Chakra Halo + Obito Video Avatar (Click to trigger Kamui + SFX!) -->
-      <button type="button" class="avatar-stage reveal d-2" id="avatarStageBtn" aria-label="Avatar động Obito — bấm để kích hoạt Kamui">
+      <!-- Orbital Chakra Halo + Obito Video Avatar -->
+      <div class="avatar-stage reveal d-2">
         <span class="chakra-corona" aria-hidden="true"></span>
         <span class="chakra-orbit" aria-hidden="true"></span>
-        <span class="kamui-vortex" aria-hidden="true"></span>
         <span class="solar-halo">
           <span class="avatar-inner">
             <video
@@ -1241,8 +1149,7 @@
             ></video>
           </span>
         </span>
-        <span class="kamui-hint" aria-hidden="true">Bấm kích hoạt Kamui</span>
-      </button>
+      </div>
 
       <h1 class="hero-title reveal d-3">NGUYỄN THÁI HÒA</h1>
 
@@ -1395,44 +1302,17 @@
       });
     });
 
-    /* 4. Chakra Mode Switcher (Konoha / Sharingan / Rasengan) */
+    /* 4. Chakra Mode Switcher (Konoha / Sharingan) + Mangekyo Effect */
     const CHAKRA_PALETTES = {
       konoha: { core: '#fef08a', mid: 'rgba(249, 115, 22, 0.85)', edge: 'rgba(249, 115, 22, 0)', leaf: '#f59e0b', label: 'Konoha (Cam – Vàng)' },
-      sharingan: { core: '#fecdd3', mid: 'rgba(239, 68, 68, 0.88)', edge: 'rgba(220, 38, 38, 0)', leaf: '#ef4444', label: 'Sharingan (Đỏ – Đen)' },
-      rasengan: { core: '#e0f2fe', mid: 'rgba(56, 189, 248, 0.88)', edge: 'rgba(14, 165, 233, 0)', leaf: '#38bdf8', label: 'Rasengan (Xanh Chakra)' }
+      sharingan: { core: '#fecdd3', mid: 'rgba(239, 68, 68, 0.88)', edge: 'rgba(220, 38, 38, 0)', leaf: '#ef4444', label: 'Sharingan (Đỏ – Đen)' }
     };
 
     let currentChakra = 'konoha';
     const chakraBtns = document.querySelectorAll('.chakra-btn');
-
-    function setChakraMode(mode, notify) {
-      if (!CHAKRA_PALETTES[mode]) return;
-      currentChakra = mode;
-      rootEl.setAttribute('data-chakra', mode);
-      chakraBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
-      try { localStorage.setItem('thaihoa-chakra', mode); } catch (_) {}
-      if (notify) showToast('Chế độ Chakra: ' + CHAKRA_PALETTES[mode].label);
-    }
-
-    try {
-      const savedMode = localStorage.getItem('thaihoa-chakra');
-      if (savedMode && CHAKRA_PALETTES[savedMode]) setChakraMode(savedMode, false);
-    } catch (_) {}
-
-    chakraBtns.forEach((btn) => {
-      btn.addEventListener('click', () => setChakraMode(btn.dataset.mode, true));
-    });
-
-    /* 5. Kamui Vortex + Real Kamui Sound Effect on Obito Avatar Click */
-    const avatarStageBtn = document.getElementById('avatarStageBtn');
+    const sharinganOverlay = document.getElementById('sharinganOverlay');
     const kamuiAudio = document.getElementById('kamuiAudio');
-    const kamuiLines = [
-      'Kamui! — 我慢は必要だ、目的を達成するために',
-      'Kamui! — “Những kẻ bỏ rơi đồng đội còn tệ hơn cả rác rưởi.”',
-      'Kamui! — Không gian đã bị bẻ cong quanh Obito.',
-      'Kamui! — “Ta sẽ tự mở ra con đường của riêng mình.”'
-    ];
-    let kamuiIdx = 0;
+    let sharinganTimer = null;
 
     function playKamuiSfx() {
       if (!kamuiAudio) return;
@@ -1443,34 +1323,40 @@
       } catch (_) {}
     }
 
-    avatarStageBtn.addEventListener('click', () => {
-      avatarStageBtn.classList.remove('kamui-active');
-      void avatarStageBtn.offsetWidth;
-      avatarStageBtn.classList.add('kamui-active');
+    function triggerMangekyo() {
+      clearTimeout(sharinganTimer);
+      sharinganOverlay.classList.remove('active');
+      void sharinganOverlay.offsetWidth;
+      sharinganOverlay.classList.add('active');
       playKamuiSfx();
-      showToast(kamuiLines[kamuiIdx % kamuiLines.length]);
-      kamuiIdx++;
-    });
+      sharinganTimer = setTimeout(() => sharinganOverlay.classList.remove('active'), 1350);
+    }
 
-    /* 6. Easter Egg: Click Konoha Brand 3x within 1.4s -> Mangekyo Sharingan Awakening */
-    const konohaBrand = document.getElementById('konohaBrand');
-    const sharinganOverlay = document.getElementById('sharinganOverlay');
-    let brandClicks = 0;
-    let brandTimer = null;
+    function setChakraMode(mode, interactive) {
+      if (!CHAKRA_PALETTES[mode]) return;
+      const wasMode = currentChakra;
+      currentChakra = mode;
+      rootEl.setAttribute('data-chakra', mode);
+      chakraBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      try { localStorage.setItem('thaihoa-chakra', mode); } catch (_) {}
 
-    konohaBrand.addEventListener('click', () => {
-      brandClicks++;
-      clearTimeout(brandTimer);
-      if (brandClicks >= 3) {
-        brandClicks = 0;
-        setChakraMode('sharingan', false);
-        playKamuiSfx();
-        sharinganOverlay.classList.add('active');
-        showToast('Mangekyō Sharingan đã thức tỉnh!');
-        setTimeout(() => sharinganOverlay.classList.remove('active'), 1350);
-      } else {
-        brandTimer = setTimeout(() => { brandClicks = 0; }, 1400);
+      if (interactive) {
+        if (mode === 'sharingan' && wasMode !== 'sharingan') {
+          triggerMangekyo();
+          showToast('Mangekyō Sharingan đã thức tỉnh!');
+        } else {
+          showToast('Chế độ Chakra: ' + CHAKRA_PALETTES[mode].label);
+        }
       }
+    }
+
+    try {
+      const savedMode = localStorage.getItem('thaihoa-chakra');
+      if (savedMode && CHAKRA_PALETTES[savedMode]) setChakraMode(savedMode, false);
+    } catch (_) {}
+
+    chakraBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setChakraMode(btn.dataset.mode, true));
     });
 
     /* 7. Interactive Quote Box (Starts with user's exact Japanese quote) */
