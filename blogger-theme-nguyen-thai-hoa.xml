@@ -1136,16 +1136,16 @@
 
       <!-- Orbital Chakra Halo + Obito Video Avatar -->
       <div class="avatar-stage reveal d-2">
-        <span class="chakra-corona" aria-hidden="true"></span>
-        <span class="chakra-orbit" aria-hidden="true"></span>
-        <span class="solar-halo">
-          <span class="avatar-inner">
+        <div class="chakra-corona" aria-hidden="true"></div>
+        <div class="chakra-orbit" aria-hidden="true"></div>
+        <div class="solar-halo">
+          <div class="avatar-inner">
             <video aria-label='Avatar động Obito' autoplay='autoplay' class='avatar-video' id='avatarVideo' loop='loop' muted='muted' playsinline='playsinline' preload='auto'>
               <source src='https://cdn.jsdelivr.net/gh/detoz-dev/thaihoa-cv-assets@main/avatar-obito.mp4' type='video/mp4' />
               <source src='https://raw.githubusercontent.com/detoz-dev/thaihoa-cv-assets/main/avatar-obito.mp4' type='video/mp4' />
             </video>
-          </span>
-        </span>
+          </div>
+        </div>
       </div>
 
       <h1 class="hero-title reveal d-3">NGUYỄN THÁI HÒA</h1>
